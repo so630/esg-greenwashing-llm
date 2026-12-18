@@ -70,6 +70,12 @@ and a synthesiser would produce an evidence-backed greenwashing assessment.
 
 ## Data and licensing
 
+> **Disclaimer:** ESG-Bench has no published licence. This repository is a
+> non-commercial research and portfolio project, not a commercial product, and
+> is not affiliated with the ESG-Bench authors. All rights to the ESG-Bench
+> questions, answers and report content stay with their owners. The derived
+> data will be taken down on request.
+
 - Code: MIT (see `LICENSE`).
 - `esg-rag/data/sft/` is derived from
   [ESG-Bench](https://github.com/GateNLP/ESG_Bench) (AAAI 2026). Its questions,

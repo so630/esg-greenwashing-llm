@@ -37,6 +37,12 @@ Prompts are long: retrieved context alone is often several thousand tokens.
 
 ## Provenance and licence
 
+> **Disclaimer:** ESG-Bench has no published licence. This repository is a
+> non-commercial research and portfolio project, not a commercial product, and
+> is not affiliated with the ESG-Bench authors. All rights to the ESG-Bench
+> questions, answers and report content stay with their owners. The derived
+> data will be taken down on request.
+
 Questions, gold answers and report excerpts come from
 [ESG-Bench](https://github.com/GateNLP/ESG_Bench) and the public sustainability
 reports it is built on. Cite ESG-Bench if you use this data.
