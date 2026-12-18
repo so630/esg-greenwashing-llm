@@ -1,0 +1,11 @@
+{
+  "model": "gemma3:12b",
+  "examples": 270,
+  "successful": 270,
+  "failed": 0,
+  "metrics": {
+    "exact_match": 7.04,
+    "average_f1": 37.57,
+    "average_bertscore": 66.19
+  }
+}

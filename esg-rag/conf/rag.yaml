@@ -1,0 +1,52 @@
+llm:
+    model: deepseek-r1:14b
+
+embedding:
+  model: "BAAI/bge-base-en-v1.5"
+  device: "cuda"
+  normalize_embeddings: true
+  batch_size: 32
+  show_progress: true
+
+vectorstore:
+  provider: "faiss"
+  persist_directory: "../data/vectorstore"
+  manifest_filename: "chunk_manifest.json"
+  store_manifest_filename: "store_manifest.json"
+  router_directory: "report_router"
+  router_preview_characters: 2000
+
+retriever:
+  search_type: "similarity"
+  k: 20
+  candidate_k: 100
+  fetch_k: 20
+  router_k: 3
+
+reranker:
+  enabled: true
+  model: "BAAI/bge-reranker-base"
+  device: "cuda"
+  batch_size: 16
+
+chunking:
+  chunk_size: 512
+  chunk_overlap: 128
+
+generation:
+  max_new_tokens: 128
+  temperature: 0.0
+  do_sample: false
+
+data:
+  reports_path: "../data/reports.json"
+
+prompt:
+  system_prompt: "../prompts/qa.txt"
+
+logging:
+  level: "INFO"
+
+retrieval_sft_dataset:
+  input_path: "../data/reports.json"
+  output_path: "../data/sft/retrieval_sft_raw.json"

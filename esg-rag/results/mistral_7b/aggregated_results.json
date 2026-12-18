@@ -1,0 +1,11 @@
+{
+  "model": "mistral:7b",
+  "examples": 270,
+  "successful": 270,
+  "failed": 0,
+  "metrics": {
+    "exact_match": 3.7,
+    "average_f1": 33.22,
+    "average_bertscore": 63.21
+  }
+}

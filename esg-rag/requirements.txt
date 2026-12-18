@@ -1,0 +1,11 @@
+bitsandbytes
+faiss-cpu
+langchain-community
+langchain-core
+langchain-huggingface
+langchain-text-splitters
+PyPDF2
+PyYAML
+sentence-transformers
+torch
+transformers

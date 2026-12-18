@@ -1,0 +1,11 @@
+{
+  "model": "qwen3:14b",
+  "examples": 270,
+  "successful": 270,
+  "failed": 0,
+  "metrics": {
+    "exact_match": 10.74,
+    "average_f1": 38.88,
+    "average_bertscore": 62.14
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "model": "llama3.1:8b",
+  "examples": 270,
+  "successful": 270,
+  "failed": 0,
+  "metrics": {
+    "exact_match": 11.11,
+    "average_f1": 32.81,
+    "average_bertscore": 57.61
+  }
+}

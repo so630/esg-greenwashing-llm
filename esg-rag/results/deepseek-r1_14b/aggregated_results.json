@@ -1,0 +1,11 @@
+{
+  "model": "deepseek-r1:14b",
+  "examples": 270,
+  "successful": 266,
+  "failed": 4,
+  "metrics": {
+    "exact_match": 8.52,
+    "average_f1": 36.54,
+    "average_bertscore": 63.00
+  }
+}
