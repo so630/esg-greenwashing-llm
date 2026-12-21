@@ -14,6 +14,7 @@ Stage 5 of the stage-by-stage evaluation (results and design: docs/evidence.md).
 Two input modes:
 
   retrieved  the top-5 pages of the default retriever (RRF of BM25 + Qwen3 + reranker), in page order
+  retrieved10, retrieved15   the same with the top 10 / 15 pages (more input for the judge to filter)
   gold5      the question's gold pages, filled up to 5 with the best-ranked retrieved non-gold pages
              (same context size as `retrieved`, so the gap between the two = cost of retrieval misses)
 
@@ -33,6 +34,7 @@ python -m evaluation.evidence extract --mode retrieved --ids data/cache/evidence
 python -m evaluation.evidence extract --mode gold5 --ids data/cache/evidence_sample_ids.json
 python -m evaluation.evidence score --ids data/cache/evidence_sample_ids.json
 python -m evaluation.evidence sample            # writes the fixed 60-question development sample
+python -m evaluation.evidence heldout           # writes the other 210 questions (held-out test set)
 """
 
 from __future__ import annotations
@@ -51,7 +53,7 @@ LOGGER = logging.getLogger("evidence")
 # page references in gold answers ("see page 27", "pp. 12-14") are not figures: drop them before number recall
 PAGE_REF_RE = re.compile(r"\b(?:pages?|pp?\.)\s*\d+(?:\s*(?:[-–,&]|and|to)\s*\d+)*", re.I)
 CACHE = resolve("data/cache/evidence")
-MODES = ("retrieved", "gold5")
+MODES = ("retrieved", "gold5", "retrieved10", "retrieved15")   # retrievedN: top N pages instead of top_pages
 
 
 class Data:
@@ -76,7 +78,9 @@ class Data:
 
     def page_set(self, sample_id: str, mode: str) -> list[str]:
         ranking = [p for p, _ in self.retrieval[sample_id]["page_ranking"]]
-        if mode == "retrieved" or not self.answerable(sample_id):
+        if mode.startswith("retrieved"):
+            chosen = ranking[: int(mode[len("retrieved"):] or self.k)]
+        elif not self.answerable(sample_id):
             chosen = ranking[: self.k]
         else:
             gold = self.gold(sample_id)
@@ -195,7 +199,7 @@ def extract(data: Data, mode: str, ids: list[str]) -> None:
                         (time.time() - start) / max(done, 1))
 
 
-def score(data: Data, ids: list[str], samples: int) -> dict:
+def score(data: Data, ids: list[str], samples: int, out_dir: str = "results/evidence") -> dict:
     from docqa.verify import MiniCheck
 
     mc_path = resolve("data/cache/minicheck.json")
@@ -244,6 +248,8 @@ def score(data: Data, ids: list[str], samples: int) -> dict:
                 row["said_none"] = float(ex["coverage"] == "none")
             rows.append(row)
         write_json(mc_path, checker.cache)
+        if not rows:
+            continue
         rows_by_mode[run] = rows
 
         def agg(key: str, subset: list[dict]) -> dict:
@@ -265,7 +271,7 @@ def score(data: Data, ids: list[str], samples: int) -> dict:
             "unanswerable_no_quotes": agg("abstained", una),
             "unanswerable_said_none": agg("said_none", una),
         }
-    out = resolve("results/evidence")
+    out = resolve(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "summary.json", results)
     write_json(out / "per_example.json", rows_by_mode)
@@ -274,7 +280,7 @@ def score(data: Data, ids: list[str], samples: int) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("cmd", choices=["sample", "extract", "score"])
+    parser.add_argument("cmd", choices=["sample", "heldout", "extract", "score"])
     parser.add_argument("--mode", choices=MODES)
     parser.add_argument("--extractor", choices=EXTRACTORS, default="quotes")
     parser.add_argument("--think", action="store_true", help="thinking on for the passage selector")
@@ -282,6 +288,7 @@ def main() -> None:
     parser.add_argument("--config", default="conf/docqa.yaml")
     parser.add_argument("--retrieval-tag", default="rrf_qwen")
     parser.add_argument("--samples", type=int, default=5000)
+    parser.add_argument("--out", default="results/evidence", help="folder for summary.json and per_example.json")
     args = parser.parse_args()
     setup_logging()
     data = Data(load_config(args.config), args.retrieval_tag)
@@ -290,6 +297,12 @@ def main() -> None:
         write_json(resolve("data/cache/evidence_sample_ids.json"), ids)
         print(f"{len(ids)} ids -> data/cache/evidence_sample_ids.json")
         return
+    if args.cmd == "heldout":
+        dev = set(read_json(resolve("data/cache/evidence_sample_ids.json")))
+        ids = sorted((k for k in data.dataset if k not in dev), key=lambda k: int(k.split("_")[0]))
+        write_json(resolve("data/cache/evidence_heldout_ids.json"), ids)
+        print(f"{len(ids)} ids -> data/cache/evidence_heldout_ids.json")
+        return
     ids = read_json(resolve(args.ids)) if args.ids else sorted(data.dataset, key=lambda k: int(k.split("_")[0]))
     if args.cmd == "extract":
         if args.extractor == "quotes":
@@ -297,7 +310,7 @@ def main() -> None:
         else:
             extract_passages(data, args.mode, args.extractor, ids, args.think)
         return
-    results = score(data, ids, args.samples)
+    results = score(data, ids, args.samples, args.out)
     keys = ["gold_page_in_input", "page_hit", "number_recall", "nugget_coverage", "quote_precision", "ceiling",
             "fabrication_rate", "unanswerable_no_quotes", "unanswerable_said_none"]
     modes = list(results)

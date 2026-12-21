@@ -18,8 +18,8 @@ downstream, not by keeping the evidence set small:
 ## Data and protocol
 
 - **Questions:** a fixed development sample of 60 ESG-Bench questions (seed 0): 48 answerable, 12 unanswerable
-  (`python -m evaluation.evidence sample`). Every choice below was made on this sample; it has not yet been
-  checked on the other 210 questions.
+  (`python -m evaluation.evidence sample`). The extractor was chosen on this sample and then checked on the
+  other 210 questions (see "Held-out check").
 - **Input modes:**
   - `retrieved`: the top 5 pages of the default retriever (RRF of BM25 + Qwen3-Embedding-0.6B + reranker vote,
     see `climretrieve.md`), in page order. This is the real pipeline.
@@ -131,6 +131,50 @@ construction.
 | retrieved: all − judge | +2.7 [−1.6, +8.1] |
 | gold5: all − judge | +4.4 [+0.4, +9.5] |
 
+## Held-out check
+
+The 210 questions not in the development sample: 180 answerable (176 with report text) and 30 unanswerable.
+Full numbers: `results/evidence/heldout/`.
+
+| Input | Extractor | Fact coverage, dev | Fact coverage, held-out [95% CI] | Numbers, held-out |
+|---|---|---|---|---|
+| retrieved | judge_strict (≥ 2) | 65.5 | 66.8 [60.9, 72.4] | 73.7 |
+| retrieved | **judge (≥ 1)** | 75.0 | **76.4 [71.1, 81.4]** | 84.8 |
+| retrieved | all | 77.7 | 78.0 [72.9, 82.7] | 91.5 |
+| gold5 | judge_strict (≥ 2) | 75.2 | 77.4 [72.6, 82.1] | 83.0 |
+| gold5 | **judge (≥ 1)** | 87.8 | **88.4 [84.7, 91.8]** | 91.8 |
+| gold5 | all | 92.2 | 90.5 [87.2, 93.3] | 97.4 |
+
+Paired differences: judge − judge_strict +9.5 [+6.1, +13.2] on retrieved pages; all − judge +1.6 [−0.8, +4.2]
+(retrieved) and +2.1 [−0.6, +4.9] (gold5). The ceiling is 88.0.
+
+## How many pages the judge reads
+
+With 5 pages, gold5 beats retrieved by 12.2 points of fact coverage over all 224 answerable questions with text.
+When every gold page is in the top 5 the two inputs are identical, so the whole gap comes from the other 84
+questions:
+
+| Gold pages | Questions | Share of the gap |
+|---|---|---|
+| some in the top 5 | 58 | 42% |
+| none in the top 5, best at rank 6–10 | 9 | 22% |
+| best at rank 11–20 | 10 | 17% |
+| best below rank 20, or unranked | 7 | 18% |
+
+So the judge was given more pages (all 270 questions, `results/evidence/pages_k/`):
+
+| Input | Extractor | Fact coverage [95% CI] | Numbers | Gold page hit | Precision | Unans. said none | Chars / question |
+|---|---|---|---|---|---|---|---|
+| top 5 | judge | 76.1 [71.4, 80.6] | 84.9 | 87.5 | 55.2 | 50.0 | 6,858 |
+| top 10 | judge | 83.0 [78.8, 86.8] | 89.8 | 91.5 | 48.1 | 45.2 | 10,758 |
+| **top 15** | **judge** | **85.8 [82.0, 89.2]** | **92.6** | **94.2** | 44.7 | 42.9 | 13,648 |
+| top 15 | all | 87.8 [84.4, 90.9] | 97.6 | 95.5 | 32.4 | 0 | 43,884 |
+| gold5 | judge | 88.3 [84.8, 91.3] | 92.1 | 97.3 | 59.8 | 50.0 | 7,128 |
+
+Paired differences: top 10 − top 5 +6.9 [+4.4, +9.6]; top 15 − top 10 +2.8 [+1.2, +4.5]; gold5 − top 15 +2.5
+[+0.4, +4.9]. The cost is about three times as many judge calls and twice the evidence. The depth of 15 was chosen
+on all 270 questions, so it has no held-out check.
+
 ## Findings
 
 1. **Rating passages one at a time beats listing them.** Seeing 30 passages at once, the selector stops once it
@@ -142,19 +186,20 @@ construction.
 3. **The retriever's top passages add nothing on top of `judge`** (`judge_top3`).
 4. **Removing the "select nothing" rule barely changed the listwise selector** (fact coverage 63.1 → 64.1 on
    retrieved pages, 70.3 → 72.4 on gold5).
-5. **On retrieved pages the remaining gap is retrieval.** Even keeping every passage reaches only 77.7, against
-   92.2 when the gold pages are in the input.
-6. **The coverage label separates the question types.** With `judge`, 29 of 48 answerable questions have a
-   passage rated 3 and none of the 12 unanswerable questions do. A max rating ≤ 1 occurs for 4 of 12
-   unanswerable and 1 of 48 answerable questions. Twelve unanswerable questions is a small sample, so this
-   needs confirming.
+5. **With 5 pages the remaining gap is retrieval, and reading more pages closes most of it** (12.2 → 2.5 points
+   at 15 pages).
+6. **The coverage label is a hint, not a rule.** On the development sample no unanswerable question had a passage
+   rated 3 (0 of 12, against 29 of 48 answerable). On the held-out questions 5 of 30 did (against 106 of 180). In
+   at least two of those five (T-Mobile 2021 employee survey, Corning 2023 supplier assessments) the report does
+   answer the question and the gold "Not provided" looks wrong. Label "none": 17 of 30 unanswerable, 20 of 180
+   answerable.
 
-**Choice:** `judge` (keep ratings ≥ 1) is the evidence extractor, with the highest rating carried as the
+**Choice:** `judge` (keep ratings ≥ 1) over the top 15 pages is the evidence extractor, with the highest rating carried as the
 coverage label.
 
 ## Caveats
 
-- All choices were made on the 60-question development sample; the held-out 210 questions are the real test.
+- The page depth (15) was chosen on all 270 questions, unlike the extractor, which has a held-out check.
 - Gold facts come from ESG-Bench answers, some of which are hedged or do not match the report text; fact
   coverage is bounded by that (the ceiling row).
 - MiniCheck decides whether a fact is supported, so its errors enter every number above.
@@ -169,6 +214,10 @@ python -m evaluation.evidence sample
 python -m evaluation.evidence extract --mode retrieved --extractor judge --ids data/cache/evidence_sample_ids.json
 python -m evaluation.evidence extract --mode gold5 --extractor judge --ids data/cache/evidence_sample_ids.json
 python -m evaluation.evidence score --ids data/cache/evidence_sample_ids.json
+python -m evaluation.evidence heldout                                          # the other 210 questions
+python -m evaluation.evidence score --ids data/cache/evidence_heldout_ids.json --out results/evidence/heldout
+python -m evaluation.evidence extract --mode retrieved15 --extractor judge     # all 270, top 15 pages
+python -m evaluation.evidence score --out results/evidence/pages_k
 python -m evaluation.evidence_diagnosis --mode gold5     # miss diagnosis of the quotes extractor
 ```
 
