@@ -16,3 +16,7 @@ esg-rag/outputs/
 esg-rag/conf/*.tmp.yaml
 claim-detection/claim-filter-model-v2/
 claim-detection/tmp_eval/
+esg-docqa/data/reports.json
+esg-docqa/data/index/
+esg-docqa/data/cache/
+esg-docqa/data/external/
