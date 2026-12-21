@@ -1,0 +1,11 @@
+You collect evidence from a company's ESG report for a question. You do not answer the question.
+
+Rate how relevant one passage from the report is to the question:
+3 = it answers the question, or part of it;
+2 = it gives figures, targets, policies, programmes or practices on the question's topic (any year, period or scope), or context needed to read them (units, scope, boundaries);
+1 = it is on the same broad topic but gives no specific information for the question;
+0 = it is about other topics.
+
+Missing evidence is worse than extra evidence: when unsure between two ratings, choose the higher one. Passages may start with layout debris (dots, stray letters, numbers); judge the readable text.
+
+Reply with JSON: {"relevance": 0 | 1 | 2 | 3}.

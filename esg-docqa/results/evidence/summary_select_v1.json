@@ -1,0 +1,626 @@
+{
+ "retrieved": {
+  "answerable": 48,
+  "unanswerable": 12,
+  "gold_page_in_input": {
+   "mean": 91.7,
+   "n": 48,
+   "ci": [
+    83.3,
+    97.9
+   ]
+  },
+  "page_hit": {
+   "mean": 81.2,
+   "n": 48,
+   "ci": [
+    68.8,
+    91.7
+   ]
+  },
+  "number_recall": {
+   "mean": 54.0,
+   "n": 24,
+   "ci": [
+    37.4,
+    71.0
+   ]
+  },
+  "nugget_coverage": {
+   "mean": 51.6,
+   "n": 48,
+   "ci": [
+    41.9,
+    62.0
+   ]
+  },
+  "quote_precision": {
+   "mean": 46.7,
+   "n": 45,
+   "ci": [
+    37.2,
+    56.7
+   ]
+  },
+  "ceiling": {
+   "mean": 86.7,
+   "n": 48,
+   "ci": [
+    79.7,
+    92.7
+   ]
+  },
+  "fabrication_rate": {
+   "mean": 13.5,
+   "n": 57,
+   "ci": [
+    7.5,
+    20.5
+   ]
+  },
+  "quotes_per_question": 5.08,
+  "evidence_chars_per_question": 1036,
+  "unanswerable_no_quotes": {
+   "mean": 25.0,
+   "n": 12,
+   "ci": [
+    0.0,
+    50.0
+   ]
+  },
+  "unanswerable_said_none": {
+   "mean": 41.7,
+   "n": 12,
+   "ci": [
+    16.7,
+    66.7
+   ]
+  }
+ },
+ "gold5": {
+  "answerable": 48,
+  "unanswerable": 12,
+  "gold_page_in_input": {
+   "mean": 100.0,
+   "n": 48,
+   "ci": [
+    100.0,
+    100.0
+   ]
+  },
+  "page_hit": {
+   "mean": 91.7,
+   "n": 48,
+   "ci": [
+    83.3,
+    97.9
+   ]
+  },
+  "number_recall": {
+   "mean": 61.2,
+   "n": 24,
+   "ci": [
+    43.7,
+    78.1
+   ]
+  },
+  "nugget_coverage": {
+   "mean": 55.9,
+   "n": 48,
+   "ci": [
+    47.0,
+    64.9
+   ]
+  },
+  "quote_precision": {
+   "mean": 50.5,
+   "n": 45,
+   "ci": [
+    41.4,
+    60.0
+   ]
+  },
+  "ceiling": {
+   "mean": 86.7,
+   "n": 48,
+   "ci": [
+    79.7,
+    92.7
+   ]
+  },
+  "fabrication_rate": {
+   "mean": 12.8,
+   "n": 57,
+   "ci": [
+    6.9,
+    19.8
+   ]
+  },
+  "quotes_per_question": 5.1,
+  "evidence_chars_per_question": 1045,
+  "unanswerable_no_quotes": {
+   "mean": 25.0,
+   "n": 12,
+   "ci": [
+    0.0,
+    50.0
+   ]
+  },
+  "unanswerable_said_none": {
+   "mean": 41.7,
+   "n": 12,
+   "ci": [
+    16.7,
+    66.7
+   ]
+  }
+ },
+ "retrieved/select": {
+  "answerable": 48,
+  "unanswerable": 12,
+  "gold_page_in_input": {
+   "mean": 91.7,
+   "n": 48,
+   "ci": [
+    83.3,
+    97.9
+   ]
+  },
+  "page_hit": {
+   "mean": 83.3,
+   "n": 48,
+   "ci": [
+    72.9,
+    93.8
+   ]
+  },
+  "number_recall": {
+   "mean": 72.3,
+   "n": 24,
+   "ci": [
+    55.0,
+    87.6
+   ]
+  },
+  "nugget_coverage": {
+   "mean": 63.1,
+   "n": 48,
+   "ci": [
+    52.3,
+    73.5
+   ]
+  },
+  "quote_precision": {
+   "mean": 65.5,
+   "n": 46,
+   "ci": [
+    55.5,
+    75.4
+   ]
+  },
+  "ceiling": {
+   "mean": 86.7,
+   "n": 48,
+   "ci": [
+    79.7,
+    92.7
+   ]
+  },
+  "fabrication_rate": {
+   "mean": 0.0,
+   "n": 54,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "quotes_per_question": 2.3,
+  "evidence_chars_per_question": 3937,
+  "unanswerable_no_quotes": {
+   "mean": 33.3,
+   "n": 12,
+   "ci": [
+    8.3,
+    58.3
+   ]
+  },
+  "unanswerable_said_none": {
+   "mean": 41.7,
+   "n": 12,
+   "ci": [
+    16.7,
+    66.7
+   ]
+  }
+ },
+ "gold5/select": {
+  "answerable": 48,
+  "unanswerable": 12,
+  "gold_page_in_input": {
+   "mean": 100.0,
+   "n": 48,
+   "ci": [
+    100.0,
+    100.0
+   ]
+  },
+  "page_hit": {
+   "mean": 93.8,
+   "n": 48,
+   "ci": [
+    85.4,
+    100.0
+   ]
+  },
+  "number_recall": {
+   "mean": 74.5,
+   "n": 24,
+   "ci": [
+    56.7,
+    89.8
+   ]
+  },
+  "nugget_coverage": {
+   "mean": 70.3,
+   "n": 48,
+   "ci": [
+    60.5,
+    79.5
+   ]
+  },
+  "quote_precision": {
+   "mean": 72.0,
+   "n": 45,
+   "ci": [
+    62.8,
+    80.6
+   ]
+  },
+  "ceiling": {
+   "mean": 86.7,
+   "n": 48,
+   "ci": [
+    79.7,
+    92.7
+   ]
+  },
+  "fabrication_rate": {
+   "mean": 0.0,
+   "n": 53,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "quotes_per_question": 2.33,
+  "evidence_chars_per_question": 4061,
+  "unanswerable_no_quotes": {
+   "mean": 33.3,
+   "n": 12,
+   "ci": [
+    8.3,
+    58.3
+   ]
+  },
+  "unanswerable_said_none": {
+   "mean": 41.7,
+   "n": 12,
+   "ci": [
+    16.7,
+    66.7
+   ]
+  }
+ },
+ "retrieved/select_top3": {
+  "answerable": 48,
+  "unanswerable": 12,
+  "gold_page_in_input": {
+   "mean": 91.7,
+   "n": 48,
+   "ci": [
+    83.3,
+    97.9
+   ]
+  },
+  "page_hit": {
+   "mean": 87.5,
+   "n": 48,
+   "ci": [
+    77.1,
+    95.8
+   ]
+  },
+  "number_recall": {
+   "mean": 80.8,
+   "n": 24,
+   "ci": [
+    66.5,
+    92.9
+   ]
+  },
+  "nugget_coverage": {
+   "mean": 69.9,
+   "n": 48,
+   "ci": [
+    59.9,
+    79.8
+   ]
+  },
+  "quote_precision": {
+   "mean": 54.9,
+   "n": 48,
+   "ci": [
+    45.2,
+    64.5
+   ]
+  },
+  "ceiling": {
+   "mean": 86.7,
+   "n": 48,
+   "ci": [
+    79.7,
+    92.7
+   ]
+  },
+  "fabrication_rate": {
+   "mean": 0.0,
+   "n": 60,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "quotes_per_question": 3.55,
+  "evidence_chars_per_question": 5102,
+  "unanswerable_no_quotes": {
+   "mean": 0.0,
+   "n": 12,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "unanswerable_said_none": {
+   "mean": 41.7,
+   "n": 12,
+   "ci": [
+    16.7,
+    66.7
+   ]
+  }
+ },
+ "gold5/select_top3": {
+  "answerable": 48,
+  "unanswerable": 12,
+  "gold_page_in_input": {
+   "mean": 100.0,
+   "n": 48,
+   "ci": [
+    100.0,
+    100.0
+   ]
+  },
+  "page_hit": {
+   "mean": 97.9,
+   "n": 48,
+   "ci": [
+    93.8,
+    100.0
+   ]
+  },
+  "number_recall": {
+   "mean": 85.2,
+   "n": 24,
+   "ci": [
+    71.2,
+    95.8
+   ]
+  },
+  "nugget_coverage": {
+   "mean": 78.5,
+   "n": 48,
+   "ci": [
+    70.1,
+    86.4
+   ]
+  },
+  "quote_precision": {
+   "mean": 62.3,
+   "n": 48,
+   "ci": [
+    53.2,
+    71.5
+   ]
+  },
+  "ceiling": {
+   "mean": 86.7,
+   "n": 48,
+   "ci": [
+    79.7,
+    92.7
+   ]
+  },
+  "fabrication_rate": {
+   "mean": 0.0,
+   "n": 60,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "quotes_per_question": 3.5,
+  "evidence_chars_per_question": 5201,
+  "unanswerable_no_quotes": {
+   "mean": 0.0,
+   "n": 12,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "unanswerable_said_none": {
+   "mean": 41.7,
+   "n": 12,
+   "ci": [
+    16.7,
+    66.7
+   ]
+  }
+ },
+ "retrieved/all": {
+  "answerable": 48,
+  "unanswerable": 12,
+  "gold_page_in_input": {
+   "mean": 91.7,
+   "n": 48,
+   "ci": [
+    83.3,
+    97.9
+   ]
+  },
+  "page_hit": {
+   "mean": 91.7,
+   "n": 48,
+   "ci": [
+    83.3,
+    97.9
+   ]
+  },
+  "number_recall": {
+   "mean": 89.6,
+   "n": 24,
+   "ci": [
+    77.8,
+    97.9
+   ]
+  },
+  "nugget_coverage": {
+   "mean": 77.7,
+   "n": 48,
+   "ci": [
+    68.1,
+    86.3
+   ]
+  },
+  "quote_precision": {
+   "mean": 50.4,
+   "n": 48,
+   "ci": [
+    42.1,
+    59.2
+   ]
+  },
+  "ceiling": {
+   "mean": 86.7,
+   "n": 48,
+   "ci": [
+    79.7,
+    92.7
+   ]
+  },
+  "fabrication_rate": {
+   "mean": 0.0,
+   "n": 60,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "quotes_per_question": 5.0,
+  "evidence_chars_per_question": 16408,
+  "unanswerable_no_quotes": {
+   "mean": 0.0,
+   "n": 12,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "unanswerable_said_none": {
+   "mean": 0.0,
+   "n": 12,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "gold5/all": {
+  "answerable": 48,
+  "unanswerable": 12,
+  "gold_page_in_input": {
+   "mean": 100.0,
+   "n": 48,
+   "ci": [
+    100.0,
+    100.0
+   ]
+  },
+  "page_hit": {
+   "mean": 100.0,
+   "n": 48,
+   "ci": [
+    100.0,
+    100.0
+   ]
+  },
+  "number_recall": {
+   "mean": 97.9,
+   "n": 24,
+   "ci": [
+    93.8,
+    100.0
+   ]
+  },
+  "nugget_coverage": {
+   "mean": 92.2,
+   "n": 48,
+   "ci": [
+    85.8,
+    97.1
+   ]
+  },
+  "quote_precision": {
+   "mean": 58.3,
+   "n": 48,
+   "ci": [
+    50.0,
+    66.7
+   ]
+  },
+  "ceiling": {
+   "mean": 86.7,
+   "n": 48,
+   "ci": [
+    79.7,
+    92.7
+   ]
+  },
+  "fabrication_rate": {
+   "mean": 0.0,
+   "n": 60,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "quotes_per_question": 5.0,
+  "evidence_chars_per_question": 16025,
+  "unanswerable_no_quotes": {
+   "mean": 0.0,
+   "n": 12,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "unanswerable_said_none": {
+   "mean": 0.0,
+   "n": 12,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}
