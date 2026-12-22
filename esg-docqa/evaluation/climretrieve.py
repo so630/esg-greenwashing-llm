@@ -185,7 +185,7 @@ def paired(frame: pd.DataFrame, a: str, b: str, samples: int, threshold: int = 2
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--config", default="conf/docqa.yaml")
+    parser.add_argument("--config", default="conf/docqa_replace.yaml")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--samples", type=int, default=2000)
     parser.add_argument("--out", default="results/climretrieve")

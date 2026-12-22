@@ -14,8 +14,13 @@ ingest:
   empty_report_share: 0.5           # report counts as empty if this share of pages is blank
 
 retrieval:
-  embed_model: BAAI/bge-base-en-v1.5
-  query_instruction: "Represent this sentence for searching relevant passages: "
+  # RRF of BM25 + Qwen3-Embedding-0.6B + reranker vote: the best ClimRetrieve system (docs/climretrieve.md)
+  fusion: rrf
+  dense_models:
+    - name: qwen3-0.6b
+      model: Qwen/Qwen3-Embedding-0.6B
+      file: embeddings_qwen3-0.6b.npy
+      query_instruction: "Instruct: Given a question an analyst asks about a company's sustainability report, retrieve report paragraphs that contain information relevant to answering it\nQuery: "
   bm25_k: 50                        # candidates from BM25
   dense_k: 50                       # candidates from dense search
   rrf_k: 60                         # reciprocal-rank-fusion constant
