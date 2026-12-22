@@ -1,0 +1,802 @@
+{
+ "testmini": {
+  "ours: openai-3-large": {
+   "accuracy": 78.7,
+   "ci": [
+    71.3,
+    84.7
+   ],
+   "ie": 77.6,
+   "knowledge": 85.1,
+   "numeric": 73.3,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    3.3,
+    -1.3,
+    8.7
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    5.3,
+    -2.0,
+    13.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    1.3,
+    -4.7,
+    7.3
+   ]
+  },
+  "ours: oracle+calc": {
+   "accuracy": 85.3,
+   "ci": [
+    79.3,
+    90.7
+   ],
+   "ie": 89.7,
+   "knowledge": 74.5,
+   "numeric": 91.1,
+   "unreadable": 2,
+   "vs gpt-4o": [
+    10.0,
+    2.0,
+    18.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    12.0,
+    3.3,
+    20.7
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    8.0,
+    0.0,
+    16.0
+   ]
+  },
+  "ours: oracle+checked": {
+   "accuracy": 88.0,
+   "ci": [
+    82.7,
+    92.7
+   ],
+   "ie": 93.1,
+   "knowledge": 83.0,
+   "numeric": 86.7,
+   "unreadable": 1,
+   "vs gpt-4o": [
+    12.7,
+    4.7,
+    20.7
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    14.7,
+    6.7,
+    23.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    10.7,
+    2.7,
+    19.3
+   ]
+  },
+  "ours: oracle+parts": {
+   "accuracy": 79.3,
+   "ci": [
+    72.7,
+    86.0
+   ],
+   "ie": 96.6,
+   "knowledge": 87.2,
+   "numeric": 48.9,
+   "unreadable": 1,
+   "vs gpt-4o": [
+    4.0,
+    -5.3,
+    13.3
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    6.0,
+    -2.7,
+    15.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    2.0,
+    -6.7,
+    11.3
+   ]
+  },
+  "ours: oracle": {
+   "accuracy": 82.0,
+   "ci": [
+    76.0,
+    88.0
+   ],
+   "ie": 91.4,
+   "knowledge": 76.6,
+   "numeric": 75.6,
+   "unreadable": 2,
+   "vs gpt-4o": [
+    6.7,
+    -0.7,
+    14.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    8.7,
+    0.0,
+    17.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    4.7,
+    -3.3,
+    12.7
+   ]
+  },
+  "ours: ours+calc": {
+   "accuracy": 84.0,
+   "ci": [
+    78.0,
+    89.3
+   ],
+   "ie": 79.3,
+   "knowledge": 85.1,
+   "numeric": 88.9,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    8.7,
+    2.7,
+    14.7
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    10.7,
+    2.0,
+    19.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    6.7,
+    0.0,
+    14.0
+   ]
+  },
+  "ours: ours+checked": {
+   "accuracy": 88.0,
+   "ci": [
+    82.7,
+    92.7
+   ],
+   "ie": 86.2,
+   "knowledge": 91.5,
+   "numeric": 86.7,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    12.7,
+    5.3,
+    20.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    14.7,
+    6.7,
+    23.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    10.7,
+    3.3,
+    18.0
+   ]
+  },
+  "ours: ours+parts": {
+   "accuracy": 76.0,
+   "ci": [
+    68.7,
+    82.7
+   ],
+   "ie": 87.9,
+   "knowledge": 91.5,
+   "numeric": 44.4,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    0.7,
+    -7.3,
+    8.7
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    2.7,
+    -5.3,
+    11.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    -1.3,
+    -9.3,
+    7.3
+   ]
+  },
+  "ours: ours": {
+   "accuracy": 81.3,
+   "ci": [
+    75.3,
+    87.3
+   ],
+   "ie": 81.0,
+   "knowledge": 85.1,
+   "numeric": 77.8,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    6.0,
+    1.3,
+    11.3
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    8.0,
+    0.0,
+    16.0
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    4.0,
+    -2.7,
+    10.7
+   ]
+  },
+  "theirs: DeepSeek-V2-Lite-Chat": {
+   "accuracy": 65.3,
+   "ci": [
+    57.3,
+    73.3
+   ],
+   "ie": 72.4,
+   "knowledge": 59.6,
+   "numeric": 62.2,
+   "unreadable": 0
+  },
+  "theirs: Llama-3_2-3B-Instruct": {
+   "accuracy": 59.3,
+   "ci": [
+    51.3,
+    67.3
+   ],
+   "ie": 65.5,
+   "knowledge": 53.2,
+   "numeric": 57.8,
+   "unreadable": 0
+  },
+  "theirs: Meta-Llama-3_1-70B-Instruct-AWQ-INT4": {
+   "accuracy": 78.0,
+   "ci": [
+    71.3,
+    84.7
+   ],
+   "ie": 79.3,
+   "knowledge": 89.4,
+   "numeric": 64.4,
+   "unreadable": 0
+  },
+  "theirs: Meta-Llama-3_1-8B-Instruct": {
+   "accuracy": 69.3,
+   "ci": [
+    62.0,
+    76.7
+   ],
+   "ie": 70.7,
+   "knowledge": 72.3,
+   "numeric": 64.4,
+   "unreadable": 0
+  },
+  "theirs: Ministral-8B-Instruct-2410": {
+   "accuracy": 71.3,
+   "ci": [
+    64.0,
+    78.7
+   ],
+   "ie": 70.7,
+   "knowledge": 74.5,
+   "numeric": 68.9,
+   "unreadable": 0
+  },
+  "theirs: Mistral-7B-Instruct-v0_3": {
+   "accuracy": 73.3,
+   "ci": [
+    66.0,
+    80.0
+   ],
+   "ie": 77.6,
+   "knowledge": 76.6,
+   "numeric": 64.4,
+   "unreadable": 0
+  },
+  "theirs: Mistral-Large-Instruct-2407-AWQ": {
+   "accuracy": 79.3,
+   "ci": [
+    72.7,
+    85.3
+   ],
+   "ie": 77.6,
+   "knowledge": 87.2,
+   "numeric": 73.3,
+   "unreadable": 0
+  },
+  "theirs: Qwen2-7B-Instruct": {
+   "accuracy": 66.7,
+   "ci": [
+    59.3,
+    74.0
+   ],
+   "ie": 65.5,
+   "knowledge": 72.3,
+   "numeric": 62.2,
+   "unreadable": 0
+  },
+  "theirs: Qwen2_5-72B-Instruct-AWQ": {
+   "accuracy": 77.3,
+   "ci": [
+    70.0,
+    84.0
+   ],
+   "ie": 74.1,
+   "knowledge": 85.1,
+   "numeric": 73.3,
+   "unreadable": 0
+  },
+  "theirs: Qwen2_5-7B-Instruct": {
+   "accuracy": 73.3,
+   "ci": [
+    66.0,
+    80.7
+   ],
+   "ie": 82.8,
+   "knowledge": 72.3,
+   "numeric": 62.2,
+   "unreadable": 0
+  },
+  "theirs: claude-3-5-sonnet-20241022": {
+   "accuracy": 72.7,
+   "ci": [
+    66.0,
+    79.3
+   ],
+   "ie": 67.2,
+   "knowledge": 70.2,
+   "numeric": 82.2,
+   "unreadable": 0
+  },
+  "theirs: gemini-1_5-pro": {
+   "accuracy": 72.7,
+   "ci": [
+    65.3,
+    79.3
+   ],
+   "ie": 70.7,
+   "knowledge": 72.3,
+   "numeric": 75.6,
+   "unreadable": 0
+  },
+  "theirs: glm-4-9b-chat": {
+   "accuracy": 76.7,
+   "ci": [
+    70.0,
+    83.3
+   ],
+   "ie": 84.5,
+   "knowledge": 78.7,
+   "numeric": 64.4,
+   "unreadable": 0
+  },
+  "theirs: gpt-4o": {
+   "accuracy": 75.3,
+   "ci": [
+    68.7,
+    81.3
+   ],
+   "ie": 75.9,
+   "knowledge": 78.7,
+   "numeric": 71.1,
+   "unreadable": 0
+  },
+  "theirs: internlm2_5-7b-chat": {
+   "accuracy": 72.0,
+   "ci": [
+    64.7,
+    78.7
+   ],
+   "ie": 72.4,
+   "knowledge": 72.3,
+   "numeric": 71.1,
+   "unreadable": 0
+  },
+  "theirs: mathstral-7B-v0_1": {
+   "accuracy": 62.0,
+   "ci": [
+    54.0,
+    70.0
+   ],
+   "ie": 60.3,
+   "knowledge": 61.7,
+   "numeric": 64.4,
+   "unreadable": 0
+  },
+  "claims": 150
+ },
+ "testmini-b": {
+  "ours: oracle+calc": {
+   "accuracy": 83.3,
+   "ci": [
+    77.3,
+    89.3
+   ],
+   "ie": 92.9,
+   "knowledge": 74.4,
+   "numeric": 83.1,
+   "unreadable": 4,
+   "vs gpt-4o": [
+    4.7,
+    -2.7,
+    12.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    13.3,
+    4.7,
+    22.0
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    4.0,
+    -4.0,
+    12.0
+   ]
+  },
+  "ours: oracle+checked": {
+   "accuracy": 86.7,
+   "ci": [
+    81.3,
+    92.0
+   ],
+   "ie": 92.9,
+   "knowledge": 88.4,
+   "numeric": 81.5,
+   "unreadable": 4,
+   "vs gpt-4o": [
+    8.0,
+    0.0,
+    16.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    16.7,
+    8.0,
+    25.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    7.3,
+    -1.3,
+    16.0
+   ]
+  },
+  "ours: oracle+parts": {
+   "accuracy": 71.3,
+   "ci": [
+    64.0,
+    78.0
+   ],
+   "ie": 92.9,
+   "knowledge": 88.4,
+   "numeric": 46.2,
+   "unreadable": 4,
+   "vs gpt-4o": [
+    -7.3,
+    -16.0,
+    1.3
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    1.3,
+    -8.0,
+    10.7
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    -8.0,
+    -17.3,
+    1.3
+   ]
+  },
+  "ours: oracle": {
+   "accuracy": 75.3,
+   "ci": [
+    68.0,
+    82.0
+   ],
+   "ie": 92.9,
+   "knowledge": 74.4,
+   "numeric": 64.6,
+   "unreadable": 5,
+   "vs gpt-4o": [
+    -3.3,
+    -11.3,
+    4.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    5.3,
+    -4.0,
+    14.0
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    -4.0,
+    -12.0,
+    4.7
+   ]
+  },
+  "ours: ours+calc": {
+   "accuracy": 75.3,
+   "ci": [
+    68.0,
+    82.7
+   ],
+   "ie": 85.7,
+   "knowledge": 65.1,
+   "numeric": 75.4,
+   "unreadable": 1,
+   "vs gpt-4o": [
+    -3.3,
+    -10.7,
+    4.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    5.3,
+    -3.3,
+    14.0
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    -4.0,
+    -12.0,
+    4.0
+   ]
+  },
+  "ours: ours+checked": {
+   "accuracy": 82.0,
+   "ci": [
+    75.3,
+    88.0
+   ],
+   "ie": 83.3,
+   "knowledge": 86.0,
+   "numeric": 78.5,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    3.3,
+    -4.7,
+    11.3
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    12.0,
+    3.3,
+    20.7
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    2.7,
+    -5.3,
+    11.3
+   ]
+  },
+  "ours: ours+parts": {
+   "accuracy": 74.0,
+   "ci": [
+    66.7,
+    80.7
+   ],
+   "ie": 83.3,
+   "knowledge": 88.4,
+   "numeric": 58.5,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    -4.7,
+    -13.3,
+    4.7
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    4.0,
+    -4.7,
+    13.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    -5.3,
+    -13.3,
+    3.3
+   ]
+  },
+  "ours: ours": {
+   "accuracy": 73.3,
+   "ci": [
+    66.0,
+    80.7
+   ],
+   "ie": 85.7,
+   "knowledge": 67.4,
+   "numeric": 69.2,
+   "unreadable": 2,
+   "vs gpt-4o": [
+    -5.3,
+    -12.7,
+    2.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    3.3,
+    -4.0,
+    11.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    -6.0,
+    -14.0,
+    1.3
+   ]
+  },
+  "theirs: DeepSeek-V2-Lite-Chat": {
+   "accuracy": 60.0,
+   "ci": [
+    52.7,
+    68.0
+   ],
+   "ie": 61.9,
+   "knowledge": 53.5,
+   "numeric": 63.1,
+   "unreadable": 0
+  },
+  "theirs: Llama-3_2-3B-Instruct": {
+   "accuracy": 58.0,
+   "ci": [
+    50.7,
+    66.0
+   ],
+   "ie": 69.0,
+   "knowledge": 53.5,
+   "numeric": 53.8,
+   "unreadable": 0
+  },
+  "theirs: Meta-Llama-3_1-70B-Instruct-AWQ-INT4": {
+   "accuracy": 76.7,
+   "ci": [
+    70.0,
+    83.3
+   ],
+   "ie": 85.7,
+   "knowledge": 83.7,
+   "numeric": 66.2,
+   "unreadable": 0
+  },
+  "theirs: Meta-Llama-3_1-8B-Instruct": {
+   "accuracy": 66.7,
+   "ci": [
+    58.7,
+    74.0
+   ],
+   "ie": 76.2,
+   "knowledge": 60.5,
+   "numeric": 64.6,
+   "unreadable": 0
+  },
+  "theirs: Ministral-8B-Instruct-2410": {
+   "accuracy": 71.3,
+   "ci": [
+    64.0,
+    78.7
+   ],
+   "ie": 81.0,
+   "knowledge": 62.8,
+   "numeric": 70.8,
+   "unreadable": 0
+  },
+  "theirs: Mistral-7B-Instruct-v0_3": {
+   "accuracy": 64.0,
+   "ci": [
+    56.7,
+    71.3
+   ],
+   "ie": 64.3,
+   "knowledge": 72.1,
+   "numeric": 58.5,
+   "unreadable": 0
+  },
+  "theirs: Mistral-Large-Instruct-2407-AWQ": {
+   "accuracy": 77.3,
+   "ci": [
+    70.7,
+    84.0
+   ],
+   "ie": 88.1,
+   "knowledge": 76.7,
+   "numeric": 70.8,
+   "unreadable": 0
+  },
+  "theirs: Qwen2-7B-Instruct": {
+   "accuracy": 72.7,
+   "ci": [
+    65.3,
+    79.3
+   ],
+   "ie": 81.0,
+   "knowledge": 62.8,
+   "numeric": 73.8,
+   "unreadable": 0
+  },
+  "theirs: Qwen2_5-72B-Instruct-AWQ": {
+   "accuracy": 79.3,
+   "ci": [
+    72.7,
+    85.3
+   ],
+   "ie": 85.7,
+   "knowledge": 74.4,
+   "numeric": 78.5,
+   "unreadable": 0
+  },
+  "theirs: Qwen2_5-7B-Instruct": {
+   "accuracy": 70.0,
+   "ci": [
+    62.0,
+    77.3
+   ],
+   "ie": 73.8,
+   "knowledge": 69.8,
+   "numeric": 67.7,
+   "unreadable": 0
+  },
+  "theirs: claude-3-5-sonnet-20241022": {
+   "accuracy": 76.0,
+   "ci": [
+    69.3,
+    82.7
+   ],
+   "ie": 85.7,
+   "knowledge": 65.1,
+   "numeric": 76.9,
+   "unreadable": 0
+  },
+  "theirs: gemini-1_5-pro": {
+   "accuracy": 74.0,
+   "ci": [
+    66.7,
+    80.7
+   ],
+   "ie": 81.0,
+   "knowledge": 69.8,
+   "numeric": 72.3,
+   "unreadable": 0
+  },
+  "theirs: glm-4-9b-chat": {
+   "accuracy": 70.0,
+   "ci": [
+    62.7,
+    77.3
+   ],
+   "ie": 76.2,
+   "knowledge": 60.5,
+   "numeric": 72.3,
+   "unreadable": 0
+  },
+  "theirs: gpt-4o": {
+   "accuracy": 78.7,
+   "ci": [
+    72.0,
+    84.7
+   ],
+   "ie": 83.3,
+   "knowledge": 74.4,
+   "numeric": 78.5,
+   "unreadable": 0
+  },
+  "theirs: internlm2_5-7b-chat": {
+   "accuracy": 63.3,
+   "ci": [
+    56.0,
+    70.7
+   ],
+   "ie": 69.0,
+   "knowledge": 67.4,
+   "numeric": 56.9,
+   "unreadable": 0
+  },
+  "theirs: mathstral-7B-v0_1": {
+   "accuracy": 64.7,
+   "ci": [
+    56.7,
+    72.0
+   ],
+   "ie": 73.8,
+   "knowledge": 65.1,
+   "numeric": 58.5,
+   "unreadable": 0
+  },
+  "claims": 150
+ }
+}
