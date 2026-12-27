@@ -1,0 +1,76 @@
+96 700
+gold entailed Counter({'entailed': 29, 'None': 11, 'refuted': 6})
+    calculation Counter({'entailed': 18, 'None': 2})
+    cot Counter({'None': 8, 'entailed': 8, 'refuted': 6})
+    parts Counter({'entailed': 3, 'None': 1})
+gold refuted Counter({'entailed': 31, 'refuted': 12, 'None': 7})
+    calculation Counter({'entailed': 31})
+    cot Counter({'refuted': 12, 'None': 6})
+    parts Counter({'None': 1})
+base                       82.9  net +0  CI vs base [0.0, 0.0, 0.0]
+agent                      82.6  net -2  CI vs base [-0.3, -2.4, 1.9]
+unresolved->accept         83.1  net +2  CI vs base [0.3, -2.1, 2.7]
+plain on 96                81.7  net -8  CI vs base [-1.1, -3.1, 1.0]
+accept undecided 40        83.4  net +4  CI vs base [0.6, -1.1, 2.3]
+accept all 96              82.3  net -4  CI vs base [-0.6, -3.3, 2.3]
+agent only on calc/parts   81.4  net -10  CI vs base [-1.4, -3.4, 0.7]
+agent only on cot          84.0  net +8  CI vs base [1.1, 0.4, 2.0]
+agent - accept undecided [-0.9, -3.3, 1.7]
+ie Counter({('entailed', 'entailed'): 7, ('refuted', 'refuted'): 6, ('entailed', 'refuted'): 3, ('entailed', 'None'): 3, ('refuted', 'None'): 2})
+num Counter({('refuted', 'entailed'): 31, ('entailed', 'entailed'): 17, ('entailed', 'None'): 6, ('refuted', 'None'): 3})
+know Counter({('refuted', 'refuted'): 6, ('entailed', 'entailed'): 5, ('entailed', 'refuted'): 3, ('refuted', 'None'): 2, ('entailed', 'None'): 2})
+Counter({'': 18, 'quote not in paragraphs': 15, 'formula does not give the replacement': 6, 'new figure not in quote': 5, 'original not in claim': 3, 'formula input not in paragraphs': 2})
+
+== Python redoes the sums in accepted calculation claims (rule chosen AFTER seeing these results) ==
+TRUE  numeric-val-185 written sum gives claimed figure: False | claimed ['11.27%'] first check [11.275681] | agent sums [8972.0, 11.281]
+TRUE  numeric-val-209 written sum gives claimed figure: False | claimed ['5.61%'] first check [5.617978] | agent sums [5.618, 5.618]
+TRUE  numeric-val-228 written sum gives claimed figure: False | claimed ['39.78%'] first check [39.7872] | agent sums []
+FALSE numeric-val-17 written sum gives claimed figure: False | claimed ['24.61%'] first check [24.602745] | agent sums [24.603]
+TRUE  numeric-val-193 written sum gives claimed figure: False | claimed ['1,733%'] first check [1733.72] | agent sums [1733.72]
+TRUE  numeric-val-202 written sum gives claimed figure: False | claimed ['16.73%'] first check [16.744809] | agent sums [16.745, 16.745]
+FALSE numeric-val-43 written sum gives claimed figure: False | claimed ['8.82%'] first check [8.807135] | agent sums [8.807]
+FALSE numeric-val-99 written sum gives claimed figure: False | claimed ['20.68%'] first check [20.657036] | agent sums [20.657]
+FALSE numeric-val-6 written sum gives claimed figure: False | claimed ['59.98%'] first check [59.995635] | agent sums [59.996]
+TRUE  numeric-val-181 written sum gives claimed figure: True | claimed ['100%'] first check [300.0] | agent sums [100.0]
+FALSE numeric-val-27 written sum gives claimed figure: False | claimed ['38.33%'] first check [-38.392974] | agent sums [38.393, 38.393]
+FALSE numeric-val-64 written sum gives claimed figure: False | claimed ['110.38%'] first check [110.340777] | agent sums [110.341, 110.341]
+TRUE  numeric-val-248 written sum gives claimed figure: False | claimed ['59.76%'] first check [59.78386] | agent sums [59.784]
+FALSE numeric-val-95 written sum gives claimed figure: False | claimed ['1449.58%'] first check [1448.433798] | agent sums [1448.434, 1448.434]
+TRUE  numeric-val-188 written sum gives claimed figure: True | claimed ['9.53%'] first check [13.11378] | agent sums [9.528]
+TRUE  ie-val-205 written sum gives claimed figure: False | claimed ['-47.8%'] first check [-49.19571] | agent sums []
+TRUE  numeric-val-234 written sum gives claimed figure: True | claimed ['12.71%'] first check [16.588474] | agent sums [12.71, 12.71]
+FALSE numeric-val-16 written sum gives claimed figure: False | claimed ['98.48%'] first check [-99.019608] | agent sums [99.02]
+FALSE numeric-val-20 written sum gives claimed figure: False | claimed ['18.99%'] first check [18.967363] | agent sums [18.967]
+FALSE numeric-val-84 written sum gives claimed figure: False | claimed ['240%'] first check [240.666667] | agent sums [240.667, 240.667]
+FALSE numeric-val-93 written sum gives claimed figure: False | claimed ['413.78%'] first check [413.692162] | agent sums [413.692]
+FALSE numeric-val-32 written sum gives claimed figure: False | claimed ['77.94%'] first check [77.934042] | agent sums [77.934]
+FALSE numeric-val-86 written sum gives claimed figure: False | claimed ['10.65%'] first check [10.631877] | agent sums [10.632]
+TRUE  numeric-val-220 written sum gives claimed figure: False | claimed ['14.17%'] first check [14.196192] | agent sums [14.196]
+FALSE numeric-val-26 written sum gives claimed figure: False | claimed ['-9.63%'] first check [-9.638692] | agent sums [-9.639]
+TRUE  ie-val-242 written sum gives claimed figure: False | claimed ['80%'] first check [9.5e-05] | agent sums []
+FALSE numeric-val-41 written sum gives claimed figure: False | claimed ['112.16%'] first check [-112.119719] | agent sums [5201976.0, 112.12]
+FALSE numeric-val-65 written sum gives claimed figure: False | claimed ['33.94%'] first check [33.921814] | agent sums [33.922]
+FALSE numeric-val-107 written sum gives claimed figure: False | claimed ['-21.79%'] first check [-21.806478] | agent sums [-21.806]
+FALSE numeric-val-2 written sum gives claimed figure: False | claimed ['76.92%'] first check [76.863615] | agent sums [76.864]
+FALSE numeric-val-75 written sum gives claimed figure: False | claimed ['44.64%'] first check [44.632664] | agent sums [44.633]
+FALSE numeric-val-82 written sum gives claimed figure: False | claimed ['12.91%'] first check [12.919158] | agent sums [12.919]
+FALSE numeric-val-39 written sum gives claimed figure: False | claimed ['27.31%'] first check [27.285091] | agent sums [27.285]
+FALSE numeric-val-68 written sum gives claimed figure: False | claimed ['12.99%'] first check [12.999415] | agent sums [83798.0, 12.999]
+FALSE numeric-val-83 written sum gives claimed figure: False | claimed ['44.76%'] first check [44.749884] | agent sums [44.75]
+TRUE  numeric-val-130 written sum gives claimed figure: False | claimed ['-187,558'] first check [-1551938.0] | agent sums []
+TRUE  numeric-val-216 written sum gives claimed figure: False | claimed ['$1,613 thousand'] first check [-3584.0] | agent sums []
+FALSE numeric-val-85 written sum gives claimed figure: False | claimed ['44.1%', '-3.0%', '27.8%'] first check [44.0, -3.084833, 27.73208] | agent sums [44.0, 3.085, 27.732]
+FALSE numeric-val-109 written sum gives claimed figure: False | claimed ['-93.97%'] first check [-93.975672] | agent sums [-93.976]
+FALSE numeric-val-60 written sum gives claimed figure: True | claimed ['$78,000'] first check [150000.0] | agent sums [-78.0]
+TRUE  numeric-val-197 written sum gives claimed figure: False | claimed ['2.47 times'] first check [246.753247] | agent sums []
+FALSE numeric-val-5 written sum gives claimed figure: False | claimed ['49.12%'] first check [49.096817] | agent sums [49.097]
+TRUE  numeric-val-129 written sum gives claimed figure: False | claimed ['19.34%'] first check [23.2] | agent sums []
+TRUE  numeric-val-227 written sum gives claimed figure: False | claimed ['-195.9 million'] first check [0.0] | agent sums []
+FALSE numeric-val-52 written sum gives claimed figure: False | claimed ['39.18%'] first check [39.17197] | agent sums [39.172]
+FALSE numeric-val-63 written sum gives claimed figure: False | claimed ['66.68%'] first check [66.666667] | agent sums [66.667]
+FALSE numeric-val-100 written sum gives claimed figure: False | claimed ['44.04%'] first check [44.071808] | agent sums [44.072]
+FALSE numeric-val-24 written sum gives claimed figure: True | claimed ['52.1%'] first check [147.923681] | agent sums [52.076]
+TRUE  numeric-val-219 written sum gives claimed figure: False | claimed ['-47.08%'] first check [-47.098604] | agent sums [47.099, 47.099]
+Counter({(False, False, True): 29, (True, False, False): 8, (True, False, True): 7, (True, True, True): 3, (False, True, True): 2})
+agent 82.6 fixed 29 broken 31 [-0.3, -2.4, 1.9] vs accept-undecided [-0.9, -3.3, 1.7]
+agent+python redo 84.6 fixed 14 broken 2 [1.7, 0.7, 2.9] vs accept-undecided [1.1, -0.6, 2.9]
