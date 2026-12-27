@@ -73,4 +73,4 @@ python distillation/distill_claims.py --output structured_claims_sft.jsonl
 
 The labels are a teacher model's output, not human annotations. The sentences come from the
 Environmental Claims dataset, so this file is licensed **CC-BY-NC-SA-4.0** (non-commercial,
-share-alike), not MIT.
+share-alike), not the repository's MITNC-1.0 licence.

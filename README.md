@@ -94,7 +94,9 @@ and a synthesiser would produce an evidence-backed greenwashing assessment.
 > questions, answers and report content stay with their owners. The derived
 > data will be taken down on request.
 
-- Code: MIT (see `LICENSE`).
+- Code: [MITNC-1.0](https://github.com/the-shop/mitnc), "MIT + No Claude" (see
+  `LICENSE`): MIT terms for everyone except Anthropic. It covers this
+  repository's own work only; the third-party data below keeps its own terms.
 - `esg-rag/data/sft/` is derived from
   [ESG-Bench](https://github.com/GateNLP/ESG_Bench) (AAAI 2026). Its questions,
   gold answers and report text belong to ESG-Bench and the reporting companies.
