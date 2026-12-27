@@ -1,0 +1,14 @@
+all: 168 claims, 58 reached a mismatch
+  false claims  46: accepted when told 0, neutral 0; only told 0, only neutral 0, p=1.000
+      told     {'wrong': 46}; wrote a different sum: 17
+      neutral  {'turns used': 42, 'wrong': 4}; wrote a different sum: 14
+  true  claims  12: accepted when told 0, neutral 0; only told 0, only neutral 0, p=1.000
+      told     {'wrong': 11, 'turns used': 1}; wrote a different sum: 1
+      neutral  {'turns used': 12}; wrote a different sum: 2
+contested only: 51 claims, 35 reached a mismatch
+  false claims  25: accepted when told 0, neutral 0; only told 0, only neutral 0, p=1.000
+      told     {'wrong': 25}; wrote a different sum: 8
+      neutral  {'turns used': 25}; wrote a different sum: 6
+  true  claims  10: accepted when told 0, neutral 0; only told 0, only neutral 0, p=1.000
+      told     {'wrong': 9, 'turns used': 1}; wrote a different sum: 1
+      neutral  {'turns used': 10}; wrote a different sum: 2
