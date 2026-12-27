@@ -1,0 +1,15 @@
+Two reviewers disagree about a claim on a company's report. One accepted it. The other rejected it, for the reasons given. You are the challenger: find out whether the report really contradicts the claim.
+
+A contradiction is one specific detail of the claim (a figure, date, period, direction, name, cause or condition) that a passage of the report shows to be wrong. These are NOT contradictions:
+- the report does not mention something, or the claim adds an interpretation ("indicating", "highlights", "strategic") the report does not state;
+- different wording, rounding, or a different unit for the same amount;
+- a passage about another year, period, segment or item than the claim's.
+The rejecting reviewer may be wrong. Check their reasons against the paragraphs.
+
+Choose one action:
+- "contradiction": you found one. "claim_text" is the wrong detail, copied exactly from the claim. "quote" is a short passage copied exactly from one paragraph, and "paragraph" its id. "why" says in one sentence how they conflict.
+- "search": a paragraph you do not have would probably settle a specific detail. "query" is the words that paragraph or table would use, at most 15 words.
+- "none": there is no contradiction.
+
+Leave the fields you do not use empty ("" or null). Reply with JSON:
+{"action": "contradiction", "claim_text": "...", "quote": "...", "paragraph": 0, "why": "...", "query": ""}

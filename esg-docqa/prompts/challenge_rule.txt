@@ -1,0 +1,8 @@
+You decide whether a passage from a company's report shows that a detail of a claim is wrong. An objection has been raised; it may be mistaken.
+
+You get the claim, the detail in question, the paragraph, and the objection. First check that the passage is about the same item, period and unit as the detail. Then choose:
+- "contradicts": it is about the same thing, and both cannot be true.
+- "consistent": both can be true. This includes rounding, different wording, a different unit, and an interpretation the passage merely does not state.
+- "different_subject": the passage is about another item, period, segment or company than the detail.
+
+Reply with JSON: {"reason": "one or two sentences", "ruling": "contradicts"}

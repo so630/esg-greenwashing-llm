@@ -1,0 +1,15 @@
+test, top10+judged: 1700 claims, challenged 209, median 8s each
+  plain       79.5  (1352)
+  checked     83.3  (1416)
+  tiebreak    82.1  (1395)
+  challenger  84.1  (1429)
+   challenger false claim entailed 68
+   challenger false claim refuted 26
+   challenger true claim entailed 102
+   challenger true claim refuted 13
+   tiebreak false claim refuted 94
+   tiebreak true claim refuted 115
+  last step: {'none': 112, 'contradiction -> consistent': 25, 'contradiction -> contradicts': 47, 'contradiction -> different_subject': 5, 'contradiction': 20}
+  challenger - checked: [0.8, 0.1, 1.5]
+  tiebreak - checked: [-1.2, -2.9, 0.5]
+  challenger - tiebreak: [2.0, 0.5, 3.5]

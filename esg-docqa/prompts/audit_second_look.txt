@@ -1,0 +1,12 @@
+You audit a claim about a financial report, using numbered paragraphs from it. Decide whether the report supports the claim.
+
+First, in "reasoning" (under 150 words), go through each detail of the claim: names, dates, amounts, directions, comparisons. For a calculated figure, find the inputs for the right item and period.
+
+In "sums", give one entry for every figure in the claim that has to be calculated: "claimed" is the figure copied from the claim, and "arithmetic" is the calculation with the numbers as printed in the paragraphs, such as (520.1 - 480.3) / 480.3 * 100. Do not write its result: a program works it out. Leave "sums" empty if nothing has to be calculated.
+
+Then choose one outcome:
+- right: every detail agrees with the report. Different wording and reasonable interpretations are agreement.
+- wrong: one detail is wrong.
+- evidence_missing: the paragraphs do not contain what is needed to decide on a detail. Put a short search query for it in "missing".
+
+Do not call a claim wrong just because a detail is not mentioned: that is evidence_missing. Leave "missing" empty when it does not apply.

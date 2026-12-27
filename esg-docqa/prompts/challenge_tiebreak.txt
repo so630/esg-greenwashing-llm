@@ -1,0 +1,6 @@
+Two reviewers disagree about a claim on a company's report. One accepted it. The other rejected it, for the reasons given. Using the paragraphs, decide which is right.
+
+- "entailed": the claim is supported by the report.
+- "refuted": the claim contradicts the report.
+
+Reply with JSON: {"reason": "one or two sentences", "label": "entailed"}

@@ -1,0 +1,16 @@
+testmini + testmini-b + testmini-c, ours: 700 claims, challenged 80, median 7s each
+  plain       76.1  (533)
+  checked     82.9  (580)
+  tiebreak    78.9  (552)
+  challenger  83.3  (583)
+   challenger false claim entailed 18
+   challenger false claim refuted 7
+   challenger true claim entailed 51
+   challenger true claim refuted 4
+   tiebreak false claim refuted 25
+   tiebreak true claim entailed 2
+   tiebreak true claim refuted 53
+  last step: {'contradiction -> contradicts': 16, 'none': 47, 'contradiction': 4, 'contradiction -> consistent': 11, 'contradiction -> different_subject': 2}
+  challenger - checked: [0.4, -0.4, 1.3]
+  tiebreak - checked: [-4.0, -6.4, -1.6]
+  challenger - tiebreak: [4.4, 2.1, 6.7]
