@@ -59,6 +59,10 @@ class Parts(BaseModel):
     parts: list[Part]
 
 
+def render(paras: dict[int, str]) -> str:
+    return "\n".join(f"[paragraph id = {i}] {t}" for i, t in paras.items())
+
+
 # ---------------------------------------------------------------- numbers
 def parse_number(text: str) -> float | None:
     """'$(1,234.5)' -> -1234.5, '12.91%' -> 12.91; None if there is no number."""
@@ -90,6 +94,46 @@ def in_text(value: str, text: str) -> bool:
     return any(plain(f) == target for f in FIGURE_RE.findall(text))
 
 
+def _digits(text: str) -> tuple[str, int] | None:
+    """The first figure as (digits without leading or trailing zeros, power of ten of the last one):
+    '20,317' -> ('20317', 0), '20.317' -> ('20317', -3)."""
+    figure = FIGURE_RE.search(text)
+    if not figure:
+        return None
+    whole, _, fraction = figure.group(0).replace(",", "").partition(".")
+    digits = (whole + fraction).lstrip("0")
+    stripped = digits.rstrip("0")
+    return stripped, len(digits) - len(stripped) - len(fraction)
+
+
+def grounded_in(value: str, paragraphs: dict[int, str], cited: int) -> bool:
+    """The operand's figure is in the document it was given: in the cited paragraph, in another one (the model
+    often copies the right figure and cites the wrong id), or there in another scale ('20,317' in thousands
+    copied as 20.317 million). A rescaled match needs 3+ digits, so that round numbers do not match by chance."""
+    if in_text(value, paragraphs.get(cited, "")) or any(in_text(value, t) for t in paragraphs.values()):
+        return True
+    target = _digits(value)
+    if target is None or len(target[0]) < 3:
+        return False
+    for text in paragraphs.values():
+        for figure in FIGURE_RE.findall(text):
+            digits, power = _digits(figure)
+            if digits == target[0] and abs(power - target[1]) in (3, 6, 9):
+                return True
+    return False
+
+
+def equal_at_precision(computed: float, claimed_text: str) -> bool:
+    """Equal to the claimed figure at the precision it is stated: half a unit of its last digit. An amount may
+    also differ by a factor of 1,000, 10^6 or 10^9, since statements report in thousands or millions and the
+    formula does not always convert; a percentage may not."""
+    claimed = abs(parse_number(claimed_text))
+    tolerance = 0.5 * 10 ** -decimals(claimed_text) + 1e-9
+    percent = re.search(r"%|percent|\bpp\b|points?\b|\bbps\b", claimed_text, re.IGNORECASE)
+    scales = (1,) if percent or claimed == 0 else (1, 1e3, 1e6, 1e9, 1e-3, 1e-6, 1e-9)
+    return any(abs(abs(computed) * s - claimed) <= tolerance for s in scales)
+
+
 _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
         ast.Pow: operator.pow, ast.USub: operator.neg, ast.UAdd: operator.pos}
 _FUNCS = {"abs": abs, "round": round, "min": min, "max": max, "sum": lambda *xs: sum(xs)}
@@ -114,16 +158,86 @@ def evaluate(formula: str, names: dict[str, float]) -> float:
     return float(run(ast.parse(formula, mode="eval")))
 
 
-def run_checks(calc: Calculation, paragraphs: dict[int, str]) -> list[dict]:
-    """Each check -> {"claimed", "computed", "holds": True/False/None}; None when it cannot be run or grounded."""
-    values, grounded = {}, {}
+def normalise(calc: Calculation) -> tuple[list[Operand], list[Check]]:
+    """Formulas as Python can read them: operand names made identifiers ('R&D_2024' -> 'R_D_2024'), '1,601' and '$'
+    written plainly, and a figure typed into the formula replaced by the operand that has this value."""
+    taken, rename = set(), {}
     for op in calc.operands:
+        name = re.sub(r"\W", "_", op.name) or "x"
+        name = f"x_{name}" if name[0].isdigit() else name
+        while name in taken:
+            name += "_"
+        taken.add(name)
+        rename.setdefault(op.name, name)
+    operands = [op.model_copy(update={"name": rename[op.name]}) for op in calc.operands]
+    by_value = {}
+    for op in operands:
+        value = parse_number(op.value)
+        if value is not None and abs(value) not in (0, 1, 100, 1000):
+            by_value.setdefault(abs(value), (op.name, value))
+
+    def literal(match: re.Match) -> str:
+        value = float(match.group(0).replace(",", ""))
+        if value in by_value:
+            name, signed = by_value[value]
+            return name if signed > 0 else f"abs({name})"
+        return match.group(0).replace(",", "")
+
+    checks = []
+    for check in calc.checks:
+        formula = check.formula
+        for old in sorted((o for o, n in rename.items() if o != n), key=len, reverse=True):
+            formula = re.sub(rf"(?<!\w){re.escape(old)}(?!\w)", rename[old], formula)
+        formula = re.sub(r"float\((\w+)\.replace\([^()]*\)\)", r"\1", formula).replace("$", "")
+        formula = re.sub(r"(?<![\w.])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\w.])|(?<![\w.,])\d+(?:\.\d+)?(?![\w.,])", literal, formula)
+        checks.append(check.model_copy(update={"formula": formula}))
+    return operands, checks
+
+
+UP_RE = re.compile(r"\b(increas\w*|rose|risen|rising|grew|grown)\b", re.IGNORECASE)
+DOWN_RE = re.compile(r"\b(decreas\w*|declin\w*|fell|fallen|dropp?(?:ed)?)\b", re.IGNORECASE)
+PERIOD_RE = re.compile(r"(?<!\d)((?:19|20)\d\d)(?!\d)")
+
+
+def stated_direction(claim: str) -> int | None:
+    """+1 or -1 if the claim uses words of one direction only; None if it uses none, both, or a signed figure."""
+    up, down = bool(UP_RE.search(claim)), bool(DOWN_RE.search(claim))
+    if up == down or re.search(r"(?<![\w)])[-\u2212]\s?\$?\d", claim):
+        return None
+    return 1 if up else -1
+
+
+def actual_direction(formula: str, values: dict[str, float]) -> int | None:
+    """The sign of a change between two years of one item, from the figures and not from the formula, which may
+    subtract either way round. None unless the formula is a difference of exactly two operands named alike but for
+    the year, both positive (whether a negative figure 'increased' depends on the wording)."""
+    tree = ast.parse(formula, mode="eval")
+    names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} - set(_FUNCS)
+    changes = [n for n in ast.walk(tree) if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Sub)]
+    if len(names) != 2 or not changes:
+        return None
+    found = [(PERIOD_RE.findall(n), PERIOD_RE.sub("", n).strip("_"), n) for n in names]
+    if any(len(years) != 1 for years, _, _ in found) or found[0][1] != found[1][1] or found[0][0] == found[1][0]:
+        return None
+    old, new = (values[n] for _, _, n in sorted(found))
+    if min(old, new) <= 0 or old == new:
+        return None
+    return 1 if new > old else -1
+
+
+def run_checks(calc: Calculation, paragraphs: dict[int, str], claim: str) -> list[dict]:
+    """Each check -> {"claimed", "computed", "holds": True/False/None}; None when it cannot be run or grounded,
+    or when the figure it tests is not one the claim states."""
+    values, grounded = {}, {}
+    operands, checks = normalise(calc)
+    direction = stated_direction(claim)
+    for op in operands:
         value = parse_number(op.value)
         if value is not None:
             values[op.name] = value
-            grounded[op.name] = in_text(op.value, paragraphs.get(op.paragraph, ""))
+            grounded[op.name] = grounded_in(op.value, paragraphs, op.paragraph)
     results = []
-    for check in calc.checks:
+    for check in checks:
         row = {"claimed": check.claimed, "relation": check.relation, "formula": check.formula,
                "computed": None, "holds": None}
         claimed = parse_number(check.claimed)
@@ -135,6 +249,9 @@ def run_checks(calc: Calculation, paragraphs: dict[int, str]) -> list[dict]:
             continue
         if not _single_figure(check.claimed):
             results.append(row)   # 'lower revenue in 2023' or two figures at once: nothing to compare against
+            continue
+        if not in_text(check.claimed, claim):
+            results.append(row)   # the model misquoted the claim: a failure here would say nothing about it
             continue
         if claimed is None or not used or not used <= set(values) or not all(grounded[n] for n in used):
             results.append(row)   # an operand missing or not found in its paragraph: no decision
@@ -152,9 +269,11 @@ def run_checks(calc: Calculation, paragraphs: dict[int, str]) -> list[dict]:
             row["holds"] = computed > claimed
         elif check.relation == "less_than":
             row["holds"] = computed < claimed
-        else:   # equal at the claim's precision: half a unit of its last digit
-            tolerance = 0.5 * 10 ** -decimals(check.claimed) + 1e-9
-            row["holds"] = abs(abs(computed) - abs(claimed)) <= tolerance
+        else:
+            row["holds"] = equal_at_precision(computed, check.claimed)
+            actual = actual_direction(check.formula, values)
+            if row["holds"] and direction and actual and direction != actual:
+                row["holds"] = False      # the right size, the wrong way: 'fell by 5%' when it rose by 5%
         results.append(row)
     return results
 

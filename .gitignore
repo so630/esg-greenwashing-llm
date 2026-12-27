@@ -20,3 +20,4 @@ esg-docqa/data/reports.json
 esg-docqa/data/index/
 esg-docqa/data/cache/
 esg-docqa/data/external/
+esg-docqa/data/sft/altered_numbers/*.jsonl

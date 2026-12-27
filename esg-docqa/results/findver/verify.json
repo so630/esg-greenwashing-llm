@@ -1,9 +1,113 @@
 {
  "testmini": {
+  "ours: judged+calc": {
+   "accuracy": 88.0,
+   "ci": [
+    82.7,
+    93.3
+   ],
+   "ie": 91.4,
+   "knowledge": 85.1,
+   "numeric": 86.7,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    12.7,
+    6.0,
+    20.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    14.7,
+    6.7,
+    22.7
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    10.7,
+    3.3,
+    18.0
+   ]
+  },
+  "ours: judged+checked": {
+   "accuracy": 89.3,
+   "ci": [
+    84.7,
+    94.0
+   ],
+   "ie": 94.8,
+   "knowledge": 85.1,
+   "numeric": 86.7,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    14.0,
+    6.0,
+    22.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    16.0,
+    8.7,
+    24.7
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    12.0,
+    4.7,
+    20.0
+   ]
+  },
+  "ours: judged+parts": {
+   "accuracy": 80.7,
+   "ci": [
+    74.0,
+    86.7
+   ],
+   "ie": 94.8,
+   "knowledge": 87.2,
+   "numeric": 55.6,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    5.3,
+    -2.7,
+    13.3
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    7.3,
+    0.0,
+    15.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    3.3,
+    -4.7,
+    11.3
+   ]
+  },
+  "ours: judged": {
+   "accuracy": 84.7,
+   "ci": [
+    78.7,
+    90.0
+   ],
+   "ie": 91.4,
+   "knowledge": 85.1,
+   "numeric": 75.6,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    9.3,
+    3.3,
+    15.3
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    11.3,
+    4.0,
+    19.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    7.3,
+    0.7,
+    14.0
+   ]
+  },
   "ours: openai-3-large": {
    "accuracy": 78.7,
    "ci": [
-    71.3,
+    72.0,
     84.7
    ],
    "ie": 77.6,
@@ -17,8 +121,8 @@
    ],
    "vs Qwen2_5-7B-Instruct": [
     5.3,
-    -2.0,
-    13.3
+    -2.7,
+    12.7
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
     1.3,
@@ -27,55 +131,55 @@
    ]
   },
   "ours: oracle+calc": {
-   "accuracy": 85.3,
+   "accuracy": 86.0,
    "ci": [
-    79.3,
-    90.7
+    80.7,
+    91.3
    ],
-   "ie": 89.7,
+   "ie": 91.4,
    "knowledge": 74.5,
    "numeric": 91.1,
    "unreadable": 2,
    "vs gpt-4o": [
-    10.0,
-    2.0,
-    18.0
+    10.7,
+    2.7,
+    18.7
    ],
    "vs Qwen2_5-7B-Instruct": [
-    12.0,
-    3.3,
-    20.7
+    12.7,
+    4.0,
+    21.3
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
-    8.0,
-    0.0,
-    16.0
+    8.7,
+    0.7,
+    16.7
    ]
   },
   "ours: oracle+checked": {
-   "accuracy": 88.0,
+   "accuracy": 89.3,
    "ci": [
-    82.7,
-    92.7
+    84.0,
+    94.0
    ],
-   "ie": 93.1,
+   "ie": 96.6,
    "knowledge": 83.0,
    "numeric": 86.7,
    "unreadable": 1,
    "vs gpt-4o": [
-    12.7,
-    4.7,
-    20.7
+    14.0,
+    5.3,
+    22.7
    ],
    "vs Qwen2_5-7B-Instruct": [
-    14.7,
-    6.7,
-    23.3
+    16.0,
+    8.0,
+    24.7
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
-    10.7,
-    2.7,
-    19.3
+    12.0,
+    3.3,
+    20.7
    ]
   },
   "ours: oracle+parts": {
@@ -100,7 +204,7 @@
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
     2.0,
-    -6.7,
+    -7.3,
     11.3
    ]
   },
@@ -121,7 +225,7 @@
    ],
    "vs Qwen2_5-7B-Instruct": [
     8.7,
-    0.0,
+    0.7,
     17.3
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
@@ -131,55 +235,55 @@
    ]
   },
   "ours: ours+calc": {
-   "accuracy": 84.0,
+   "accuracy": 84.7,
    "ci": [
-    78.0,
-    89.3
+    78.7,
+    90.0
    ],
-   "ie": 79.3,
+   "ie": 81.0,
    "knowledge": 85.1,
    "numeric": 88.9,
    "unreadable": 0,
    "vs gpt-4o": [
-    8.7,
-    2.7,
-    14.7
+    9.3,
+    3.3,
+    15.3
    ],
    "vs Qwen2_5-7B-Instruct": [
-    10.7,
-    2.0,
-    19.3
+    11.3,
+    2.7,
+    20.0
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
-    6.7,
-    0.0,
+    7.3,
+    0.7,
     14.0
    ]
   },
   "ours: ours+checked": {
-   "accuracy": 88.0,
+   "accuracy": 89.3,
    "ci": [
-    82.7,
-    92.7
+    84.0,
+    94.0
    ],
-   "ie": 86.2,
+   "ie": 87.9,
    "knowledge": 91.5,
-   "numeric": 86.7,
+   "numeric": 88.9,
    "unreadable": 0,
    "vs gpt-4o": [
-    12.7,
-    5.3,
-    20.0
+    14.0,
+    6.7,
+    21.3
    ],
    "vs Qwen2_5-7B-Instruct": [
-    14.7,
-    6.7,
-    23.3
+    16.0,
+    8.0,
+    24.7
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
-    10.7,
-    3.3,
-    18.0
+    12.0,
+    4.7,
+    19.3
    ]
   },
   "ours: ours+parts": {
@@ -205,13 +309,13 @@
    "vs Qwen2_5-72B-Instruct-AWQ": [
     -1.3,
     -9.3,
-    7.3
+    6.7
    ]
   },
   "ours: ours": {
    "accuracy": 81.3,
    "ci": [
-    75.3,
+    74.7,
     87.3
    ],
    "ie": 81.0,
@@ -231,14 +335,118 @@
    "vs Qwen2_5-72B-Instruct-AWQ": [
     4.0,
     -2.7,
+    10.0
+   ]
+  },
+  "ours: top10+judged+calc": {
+   "accuracy": 88.7,
+   "ci": [
+    83.3,
+    93.3
+   ],
+   "ie": 86.2,
+   "knowledge": 91.5,
+   "numeric": 88.9,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    13.3,
+    6.7,
+    20.7
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    15.3,
+    7.3,
+    23.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    11.3,
+    4.7,
+    18.7
+   ]
+  },
+  "ours: top10+judged+checked": {
+   "accuracy": 92.7,
+   "ci": [
+    88.7,
+    96.7
+   ],
+   "ie": 93.1,
+   "knowledge": 95.7,
+   "numeric": 88.9,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    17.3,
+    10.0,
+    25.3
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    19.3,
+    12.0,
+    27.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    15.3,
+    8.7,
+    22.7
+   ]
+  },
+  "ours: top10+judged+parts": {
+   "accuracy": 80.0,
+   "ci": [
+    73.3,
+    86.0
+   ],
+   "ie": 93.1,
+   "knowledge": 95.7,
+   "numeric": 46.7,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    4.7,
+    -3.3,
+    13.3
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    6.7,
+    -1.3,
+    15.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    2.7,
+    -5.3,
     10.7
+   ]
+  },
+  "ours: top10+judged": {
+   "accuracy": 86.7,
+   "ci": [
+    81.3,
+    92.0
+   ],
+   "ie": 86.2,
+   "knowledge": 91.5,
+   "numeric": 82.2,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    11.3,
+    5.3,
+    18.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    13.3,
+    5.3,
+    21.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    9.3,
+    2.7,
+    16.0
    ]
   },
   "theirs: DeepSeek-V2-Lite-Chat": {
    "accuracy": 65.3,
    "ci": [
-    57.3,
-    73.3
+    58.0,
+    72.7
    ],
    "ie": 72.4,
    "knowledge": 59.6,
@@ -292,7 +500,7 @@
   "theirs: Mistral-7B-Instruct-v0_3": {
    "accuracy": 73.3,
    "ci": [
-    66.0,
+    66.7,
     80.0
    ],
    "ie": 77.6,
@@ -304,7 +512,7 @@
    "accuracy": 79.3,
    "ci": [
     72.7,
-    85.3
+    86.0
    ],
    "ie": 77.6,
    "knowledge": 87.2,
@@ -337,7 +545,7 @@
    "accuracy": 73.3,
    "ci": [
     66.0,
-    80.7
+    80.0
    ],
    "ie": 82.8,
    "knowledge": 72.3,
@@ -347,7 +555,7 @@
   "theirs: claude-3-5-sonnet-20241022": {
    "accuracy": 72.7,
    "ci": [
-    66.0,
+    65.3,
     79.3
    ],
    "ie": 67.2,
@@ -381,7 +589,7 @@
    "accuracy": 75.3,
    "ci": [
     68.7,
-    81.3
+    82.0
    ],
    "ie": 75.9,
    "knowledge": 78.7,
@@ -392,7 +600,7 @@
    "accuracy": 72.0,
    "ci": [
     64.7,
-    78.7
+    79.3
    ],
    "ie": 72.4,
    "knowledge": 72.3,
@@ -403,7 +611,7 @@
    "accuracy": 62.0,
    "ci": [
     54.0,
-    70.0
+    69.3
    ],
    "ie": 60.3,
    "knowledge": 61.7,
@@ -411,6 +619,177 @@
    "unreadable": 0
   },
   "claims": 150
+ },
+ "test": {
+  "ours: ours": {
+   "accuracy": 95.5,
+   "ci": [
+    90.9,
+    99.1
+   ],
+   "ie": 95.5,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    3.6,
+    -1.8,
+    9.1
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    20.9,
+    12.7,
+    29.1
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    8.2,
+    1.8,
+    14.5
+   ]
+  },
+  "theirs: DeepSeek-V2-Lite-Chat": {
+   "accuracy": 48.2,
+   "ci": [
+    39.1,
+    57.3
+   ],
+   "ie": 48.2,
+   "unreadable": 0
+  },
+  "theirs: Llama-3_2-3B-Instruct": {
+   "accuracy": 62.7,
+   "ci": [
+    53.6,
+    71.8
+   ],
+   "ie": 62.7,
+   "unreadable": 0
+  },
+  "theirs: Meta-Llama-3_1-70B-Instruct-AWQ-INT4": {
+   "accuracy": 83.6,
+   "ci": [
+    76.4,
+    90.0
+   ],
+   "ie": 83.6,
+   "unreadable": 0
+  },
+  "theirs: Meta-Llama-3_1-8B-Instruct": {
+   "accuracy": 74.5,
+   "ci": [
+    66.4,
+    82.7
+   ],
+   "ie": 74.5,
+   "unreadable": 0
+  },
+  "theirs: Ministral-8B-Instruct-2410": {
+   "accuracy": 54.5,
+   "ci": [
+    45.5,
+    63.6
+   ],
+   "ie": 54.5,
+   "unreadable": 0
+  },
+  "theirs: Mistral-7B-Instruct-v0_3": {
+   "accuracy": 78.2,
+   "ci": [
+    70.0,
+    85.5
+   ],
+   "ie": 78.2,
+   "unreadable": 0
+  },
+  "theirs: Mistral-Large-Instruct-2407-AWQ": {
+   "accuracy": 85.5,
+   "ci": [
+    78.2,
+    91.8
+   ],
+   "ie": 85.5,
+   "unreadable": 0
+  },
+  "theirs: Qwen2-7B-Instruct": {
+   "accuracy": 68.2,
+   "ci": [
+    59.1,
+    76.4
+   ],
+   "ie": 68.2,
+   "unreadable": 0
+  },
+  "theirs: Qwen2_5-72B-Instruct-AWQ": {
+   "accuracy": 87.3,
+   "ci": [
+    80.9,
+    93.6
+   ],
+   "ie": 87.3,
+   "unreadable": 0
+  },
+  "theirs: Qwen2_5-7B-Instruct": {
+   "accuracy": 74.5,
+   "ci": [
+    66.4,
+    82.7
+   ],
+   "ie": 74.5,
+   "unreadable": 0
+  },
+  "theirs: claude-3-5-sonnet-20241022": {
+   "accuracy": 98.2,
+   "ci": [
+    95.5,
+    100.0
+   ],
+   "ie": 98.2,
+   "unreadable": 0
+  },
+  "theirs: gemini-1_5-pro": {
+   "accuracy": 92.7,
+   "ci": [
+    87.3,
+    97.3
+   ],
+   "ie": 92.7,
+   "unreadable": 0
+  },
+  "theirs: glm-4-9b-chat": {
+   "accuracy": 72.7,
+   "ci": [
+    64.5,
+    80.9
+   ],
+   "ie": 72.7,
+   "unreadable": 0
+  },
+  "theirs: gpt-4o": {
+   "accuracy": 91.8,
+   "ci": [
+    86.4,
+    96.4
+   ],
+   "ie": 91.8,
+   "unreadable": 0
+  },
+  "theirs: internlm2_5-7b-chat": {
+   "accuracy": 76.4,
+   "ci": [
+    68.2,
+    84.5
+   ],
+   "ie": 76.4,
+   "unreadable": 0
+  },
+  "theirs: mathstral-7B-v0_1": {
+   "accuracy": 71.8,
+   "ci": [
+    62.7,
+    80.0
+   ],
+   "ie": 71.8,
+   "unreadable": 0
+  },
+  "claims": 110
  },
  "testmini-b": {
   "ours: oracle+calc": {
@@ -425,7 +804,7 @@
    "unreadable": 4,
    "vs gpt-4o": [
     4.7,
-    -2.7,
+    -3.3,
     12.0
    ],
    "vs Qwen2_5-7B-Instruct": [
@@ -440,29 +819,29 @@
    ]
   },
   "ours: oracle+checked": {
-   "accuracy": 86.7,
+   "accuracy": 87.3,
    "ci": [
-    81.3,
-    92.0
+    82.0,
+    92.7
    ],
    "ie": 92.9,
    "knowledge": 88.4,
-   "numeric": 81.5,
+   "numeric": 83.1,
    "unreadable": 4,
    "vs gpt-4o": [
-    8.0,
-    0.0,
-    16.0
+    8.7,
+    0.7,
+    16.7
    ],
    "vs Qwen2_5-7B-Instruct": [
-    16.7,
-    8.0,
-    25.3
+    17.3,
+    8.7,
+    26.0
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
-    7.3,
-    -1.3,
-    16.0
+    8.0,
+    -0.7,
+    16.7
    ]
   },
   "ours: oracle+parts": {
@@ -477,7 +856,7 @@
    "unreadable": 4,
    "vs gpt-4o": [
     -7.3,
-    -16.0,
+    -16.7,
     1.3
    ],
    "vs Qwen2_5-7B-Instruct": [
@@ -504,12 +883,12 @@
    "vs gpt-4o": [
     -3.3,
     -11.3,
-    4.0
+    4.7
    ],
    "vs Qwen2_5-7B-Instruct": [
     5.3,
-    -4.0,
-    14.0
+    -3.3,
+    13.3
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
     -4.0,
@@ -518,62 +897,62 @@
    ]
   },
   "ours: ours+calc": {
-   "accuracy": 75.3,
+   "accuracy": 77.3,
    "ci": [
-    68.0,
-    82.7
+    70.7,
+    84.0
    ],
    "ie": 85.7,
-   "knowledge": 65.1,
-   "numeric": 75.4,
-   "unreadable": 1,
-   "vs gpt-4o": [
-    -3.3,
-    -10.7,
-    4.0
-   ],
-   "vs Qwen2_5-7B-Instruct": [
-    5.3,
-    -3.3,
-    14.0
-   ],
-   "vs Qwen2_5-72B-Instruct-AWQ": [
-    -4.0,
-    -12.0,
-    4.0
-   ]
-  },
-  "ours: ours+checked": {
-   "accuracy": 82.0,
-   "ci": [
-    75.3,
-    88.0
-   ],
-   "ie": 83.3,
-   "knowledge": 86.0,
+   "knowledge": 67.4,
    "numeric": 78.5,
    "unreadable": 0,
    "vs gpt-4o": [
-    3.3,
-    -4.7,
-    11.3
+    -1.3,
+    -8.7,
+    6.0
    ],
    "vs Qwen2_5-7B-Instruct": [
-    12.0,
-    3.3,
-    20.7
+    7.3,
+    -1.3,
+    16.0
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
-    2.7,
-    -5.3,
-    11.3
+    -2.0,
+    -10.0,
+    6.0
+   ]
+  },
+  "ours: ours+checked": {
+   "accuracy": 84.0,
+   "ci": [
+    78.0,
+    90.0
+   ],
+   "ie": 83.3,
+   "knowledge": 88.4,
+   "numeric": 81.5,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    5.3,
+    -2.7,
+    13.3
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    14.0,
+    5.3,
+    22.7
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    4.7,
+    -3.3,
+    13.3
    ]
   },
   "ours: ours+parts": {
    "accuracy": 74.0,
    "ci": [
     66.7,
-    80.7
+    81.3
    ],
    "ie": 83.3,
    "knowledge": 88.4,
@@ -586,45 +965,149 @@
    ],
    "vs Qwen2_5-7B-Instruct": [
     4.0,
-    -4.7,
+    -5.3,
     13.3
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
     -5.3,
-    -13.3,
+    -14.0,
     3.3
    ]
   },
   "ours: ours": {
-   "accuracy": 73.3,
+   "accuracy": 74.0,
    "ci": [
-    66.0,
+    66.7,
     80.7
    ],
    "ie": 85.7,
    "knowledge": 67.4,
-   "numeric": 69.2,
+   "numeric": 70.8,
    "unreadable": 2,
    "vs gpt-4o": [
-    -5.3,
+    -4.7,
     -12.7,
-    2.0
+    2.7
    ],
    "vs Qwen2_5-7B-Instruct": [
-    3.3,
+    4.0,
     -4.0,
-    11.3
+    12.0
    ],
    "vs Qwen2_5-72B-Instruct-AWQ": [
-    -6.0,
-    -14.0,
-    1.3
+    -5.3,
+    -12.7,
+    2.7
+   ]
+  },
+  "ours: top10+judged+calc": {
+   "accuracy": 82.7,
+   "ci": [
+    76.7,
+    88.7
+   ],
+   "ie": 90.5,
+   "knowledge": 79.1,
+   "numeric": 80.0,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    4.0,
+    -2.7,
+    10.7
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    12.7,
+    4.0,
+    21.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    3.3,
+    -4.7,
+    11.3
+   ]
+  },
+  "ours: top10+judged+checked": {
+   "accuracy": 89.3,
+   "ci": [
+    84.0,
+    94.0
+   ],
+   "ie": 92.9,
+   "knowledge": 93.0,
+   "numeric": 84.6,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    10.7,
+    3.3,
+    18.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    19.3,
+    11.3,
+    28.0
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    10.0,
+    2.7,
+    18.0
+   ]
+  },
+  "ours: top10+judged+parts": {
+   "accuracy": 76.7,
+   "ci": [
+    70.0,
+    83.3
+   ],
+   "ie": 92.9,
+   "knowledge": 93.0,
+   "numeric": 55.4,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    -2.0,
+    -10.7,
+    6.7
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    6.7,
+    -2.0,
+    15.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    -2.7,
+    -11.3,
+    6.0
+   ]
+  },
+  "ours: top10+judged": {
+   "accuracy": 75.3,
+   "ci": [
+    68.0,
+    82.0
+   ],
+   "ie": 90.5,
+   "knowledge": 79.1,
+   "numeric": 63.1,
+   "unreadable": 0,
+   "vs gpt-4o": [
+    -3.3,
+    -10.7,
+    4.0
+   ],
+   "vs Qwen2_5-7B-Instruct": [
+    5.3,
+    -2.7,
+    13.3
+   ],
+   "vs Qwen2_5-72B-Instruct-AWQ": [
+    -4.0,
+    -12.0,
+    4.0
    ]
   },
   "theirs: DeepSeek-V2-Lite-Chat": {
    "accuracy": 60.0,
    "ci": [
-    52.7,
+    52.0,
     68.0
    ],
    "ie": 61.9,
@@ -635,7 +1118,7 @@
   "theirs: Llama-3_2-3B-Instruct": {
    "accuracy": 58.0,
    "ci": [
-    50.7,
+    50.0,
     66.0
    ],
    "ie": 69.0,
@@ -680,7 +1163,7 @@
    "accuracy": 64.0,
    "ci": [
     56.7,
-    71.3
+    72.0
    ],
    "ie": 64.3,
    "knowledge": 72.1,
@@ -690,7 +1173,7 @@
   "theirs: Mistral-Large-Instruct-2407-AWQ": {
    "accuracy": 77.3,
    "ci": [
-    70.7,
+    70.0,
     84.0
    ],
    "ie": 88.1,
@@ -723,7 +1206,7 @@
   "theirs: Qwen2_5-7B-Instruct": {
    "accuracy": 70.0,
    "ci": [
-    62.0,
+    62.7,
     77.3
    ],
    "ie": 73.8,
@@ -790,7 +1273,7 @@
    "accuracy": 64.7,
    "ci": [
     56.7,
-    72.0
+    72.7
    ],
    "ie": 73.8,
    "knowledge": 65.1,

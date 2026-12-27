@@ -30,12 +30,38 @@ from collections import defaultdict
 
 import numpy as np
 
-from docqa.common import chat, load_config, read_json, resolve, setup_logging, write_json
+from docqa.common import backend, chat, hosted, load_config, read_json, resolve, setup_logging, usage_line, write_json
 from evaluation.metrics import bootstrap_ci, mean, paired_diff_ci
 
 LOGGER = logging.getLogger("findver")
 ROOT = resolve("data/external/findver")
-CACHE = resolve("data/cache/findver")
+CACHE = resolve("data/cache/findver")   # rankings, and the local (Ollama) runs
+
+
+def run_cache():
+    """Where model outputs go: runs through each hosted service are kept apart from the local ones."""
+    return CACHE / backend() if hosted() else CACHE
+
+
+def spent() -> str:
+    return f", {usage_line()}" if hosted() else ""
+
+
+def run_jobs(jobs: list, work, workers: int, on_result) -> None:
+    """work(job) -> result, on `workers` threads; on_result(n, job, result) runs here, in completion order.
+    On an error (a failed call, the budget reached) queued jobs are cancelled and the error is raised."""
+    if workers <= 1:
+        for n, job in enumerate(jobs, 1):
+            on_result(n, job, work(job))
+        return
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    pool = ThreadPoolExecutor(workers)
+    try:
+        futures = {pool.submit(work, job): job for job in jobs}
+        for n, future in enumerate(as_completed(futures), 1):
+            on_result(n, futures[future], future.result())
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
 SPLITS = ("testmini", "test")
 KS = (3, 5, 10)
 THEIRS = {"bm25": "bm25", "contriever": "contriever-msmarco", "openai-3-large": "text-embedding-3-large"}
@@ -63,10 +89,11 @@ LABEL_RE = re.compile(r"statement is\W{0,3}(entailed|refuted)", re.IGNORECASE)
 
 HOLDOUT = "testmini-b"   # a second development sample, disjoint from the first: confirms what was tuned on it
 FIRST_SAMPLE = 150
+CONFIRM = "testmini-c"   # the 400 testmini claims in neither sample: used once, to confirm a rule fixed beforehand
 
 
 def base_split(split: str) -> str:
-    return "testmini" if split == HOLDOUT else split
+    return "testmini" if split in (HOLDOUT, CONFIRM) else split
 
 
 def examples(split: str) -> list[dict]:
@@ -166,12 +193,95 @@ def recall(samples: int) -> dict:
     return results
 
 
+NEW_PARAGRAPHS = 3   # an agent's search adds this many
+
+
+def finder(texts: list[str]):
+    """find(query, seen): the best BM25 matches in one report that were not seen yet."""
+    from rank_bm25 import BM25Okapi
+
+    from docqa.retrieve import bm25_tokens
+    bm25 = BM25Okapi([bm25_tokens(t) for t in texts])
+
+    def find(query: str, seen: set[int]) -> dict[int, str]:
+        scores = bm25.get_scores(bm25_tokens(query))
+        best = [int(i) for i in np.argsort(-scores, kind="stable") if scores[i] > 0 and int(i) not in seen]
+        return {i: texts[i] for i in best[:NEW_PARAGRAPHS]}
+    return find
+
+
+# ---------------------------------------------------------------- evidence extraction for claims
+JUDGE_DEPTH = 30   # retrieved paragraphs the judge rates per claim
+
+
+def judged_path():
+    return run_cache() / "judged.json"
+
+
+def judge(cfg: dict, split: str, sample: int | None, limit: int | None, workers: int = 1) -> None:
+    """Rate each of our top JUDGE_DEPTH paragraphs alone for how useful it is to check the claim (0-3),
+    as the ESG evidence step does for questions (prompts/judge_claim_passage.txt)."""
+    from docqa.reader import _json_call
+    from docqa.selector import Judgement
+
+    prompt = resolve("prompts/judge_claim_passage.txt").read_text(encoding="utf-8").strip()
+    ours = read_json(CACHE / "rankings.json")
+    path = judged_path()
+    done = read_json(path) if path.exists() else {}
+    keep = set(sample_ids(split, sample))
+    todo = [e for e in examples(split) if e["example_id"] in keep and e["example_id"] not in done][:limit]
+    start = time.time()
+
+    def work(ex: dict) -> dict:
+        texts = paragraphs(ex["report"])
+        ratings = {}
+        for i in ours[ex["example_id"]]["ours"][:JUDGE_DEPTH]:
+            user = f"Paragraph:\n{texts[i]}\n\nClaim: {ex['statement']}"
+            result = _json_call(cfg["generation"]["model"], prompt, user, Judgement,
+                                num_ctx=context_size(len(prompt) + len(user), 32), think=False, max_tokens=32)
+            ratings[str(i)] = None if result is None else result.relevance
+        return ratings
+
+    def save(n: int, ex: dict, ratings: dict) -> None:
+        done[ex["example_id"]] = ratings
+        if n % 10 == 0 or n == len(todo):
+            write_json(path, done)
+            LOGGER.info("judge %s %d/%d (%.1fs/claim%s)", split, n, len(todo), (time.time() - start) / n, spent())
+
+    try:
+        run_jobs(todo, work, workers, save)
+    finally:
+        write_json(path, done)
+
+
+def judged_top10_ids(ex: dict, ours: dict, judged: dict) -> list[int]:
+    """The plain top 10, then the paragraphs at ranks 11-30 that the judge rated >= 2, in rank order."""
+    ranked = ours[ex["example_id"]]["ours"][:JUDGE_DEPTH]
+    ratings = judged[ex["example_id"]]
+    deeper = [i for i in ranked[10:] if ratings[str(i)] is not None and ratings[str(i)] >= 2]
+    return ranked[:10] + deeper
+
+
+def judged_ids(ex: dict, ours: dict, judged: dict) -> list[int]:
+    """Paragraphs rated >= 1 (unreadable ratings kept), best rating first, then retrieval rank;
+    the plain top 10 when the judge kept nothing."""
+    ranked = ours[ex["example_id"]]["ours"][:JUDGE_DEPTH]
+    ratings = judged[ex["example_id"]]
+    rated = [(-(ratings[str(i)] if ratings[str(i)] is not None else 1), r, i) for r, i in enumerate(ranked)
+             if ratings[str(i)] is None or ratings[str(i)] >= 1]
+    return [i for _, _, i in sorted(rated)] or ranked[:10]
+
+
 # ---------------------------------------------------------------- verify
 def context_ids(ex: dict, retrieval: str, ours: dict, theirs: dict) -> list[int]:
     if retrieval == "oracle":
         return ex["relevant_context"]
     if retrieval == "ours":
         return ours[ex["example_id"]]["ours"][:10]
+    if retrieval == "judged":
+        return judged_ids(ex, ours, read_json(judged_path()))
+    if retrieval == "top10+judged":
+        return judged_top10_ids(ex, ours, read_json(judged_path()))
     return theirs[retrieval][ex["example_id"]]
 
 
@@ -182,14 +292,18 @@ def sample_ids(split: str, n: int | None) -> list[str]:
         first = set(random.Random(0).sample(ids, FIRST_SAMPLE))
         rest = [i for i in ids if i not in first]
         return sorted(random.Random(1).sample(rest, n or FIRST_SAMPLE))
+    if split == CONFIRM:
+        used = set(sample_ids("testmini", FIRST_SAMPLE)) | set(sample_ids(HOLDOUT, FIRST_SAMPLE))
+        return [i for i in ids if i not in used]
     return sorted(random.Random(0).sample(ids, n)) if n else ids
 
 
-def verify(cfg: dict, split: str, retrieval: str, think: bool, limit: int | None, sample: int | None) -> None:
+def verify(cfg: dict, split: str, retrieval: str, think: bool, limit: int | None, sample: int | None,
+           workers: int = 1) -> None:
     tag = f"{split}_{retrieval}" + ("_think" if think else "")
-    path = CACHE / f"verify_{tag}.json"
+    path = run_cache() / f"verify_{tag}.json"
     done = read_json(path) if path.exists() else {}
-    ours = read_json(CACHE / "rankings.json") if retrieval == "ours" else {}
+    ours = read_json(CACHE / "rankings.json") if retrieval in ("ours", "judged", "top10+judged") else {}
     theirs = their_rankings(split) if retrieval in THEIRS else {}
     keep = set(sample_ids(split, sample))
     todo = [e for e in examples(split) if e["example_id"] in keep and e["example_id"] not in done][:limit]
@@ -204,28 +318,39 @@ def verify(cfg: dict, split: str, retrieval: str, think: bool, limit: int | None
         prompts.append((context_size(len(COT_SYSTEM) + len(user), max_tokens), ex, ids, user))
     prompts.sort(key=lambda x: x[0])   # grouped by context size: Ollama reloads the model when it changes
     start = time.time()
-    for n, (num_ctx, ex, ids, user) in enumerate(prompts, 1):
-        raw = chat(cfg["generation"]["model"], [{"role": "system", "content": COT_SYSTEM},
-                                                {"role": "user", "content": user}],
-                   num_ctx=num_ctx, max_tokens=max_tokens, think=think)
+
+    def work(job: tuple) -> str:
+        num_ctx, _, _, user = job
+        return chat(cfg["generation"]["model"], [{"role": "system", "content": COT_SYSTEM},
+                                                 {"role": "user", "content": user}],
+                    num_ctx=num_ctx, max_tokens=max_tokens, think=think)
+
+    def save(n: int, job: tuple, raw: str) -> None:
+        num_ctx, ex, ids, _ = job
         labels = LABEL_RE.findall(raw)
         done[ex["example_id"]] = {"label": labels[-1].lower() if labels else None, "context": ids, "output": raw}
         if n % 10 == 0 or n == len(prompts):
             write_json(path, done)
-            LOGGER.info("verify %s %d/%d (%.1fs/claim, context %d)", tag, n, len(prompts), (time.time() - start) / n, num_ctx)
+            LOGGER.info("verify %s %d/%d (%.1fs/claim, context %d%s)", tag, n, len(prompts),
+                        (time.time() - start) / n, num_ctx, spent())
+
+    try:
+        run_jobs(prompts, work, workers, save)
+    finally:
+        write_json(path, done)
 
 
 # ---------------------------------------------------------------- targeted checks (docqa/claim_check.py)
 VARIANTS = {"calc": ("calculation",), "parts": ("parts",), "checked": ("calculation", "parts")}
 
 
-def check(cfg: dict, split: str, retrieval: str, sample: int | None, limit: int | None) -> None:
+def check(cfg: dict, split: str, retrieval: str, sample: int | None, limit: int | None, workers: int = 1) -> None:
     """Run the calculation and parts checks over the paragraphs a verify run used; write one labelled run per
     variant (verify_<split>_<retrieval>+calc / +parts / +checked) so `score` compares them with the rest."""
     from docqa.claim_check import Calculation, ClaimChecker, combine, run_checks
 
-    base = read_json(CACHE / f"verify_{split}_{retrieval}.json")
-    path = CACHE / f"checks_{split}_{retrieval}.json"
+    base = read_json(run_cache() / f"verify_{split}_{retrieval}.json")
+    path = run_cache() / f"checks_{split}_{retrieval}.json"
     done = read_json(path) if path.exists() else {}
     checker = ClaimChecker(cfg)
     exs = {e["example_id"]: e for e in examples(split)}
@@ -238,20 +363,32 @@ def check(cfg: dict, split: str, retrieval: str, sample: int | None, limit: int 
         jobs.append((context_size(len(context) + 4000, 2048), i, context, {j: texts[j] for j in base[i]["context"]}))
     jobs.sort(key=lambda x: x[0])
     start = time.time()
-    for n, (num_ctx, i, context, paras) in enumerate(jobs, 1):
+
+    def work(job: tuple) -> tuple:
+        num_ctx, i, context, _ = job
         claim = exs[i]["statement"]
-        calc = checker.calculation(context, claim, num_ctx)
-        parts = checker.parts(context, claim, num_ctx)
+        return checker.calculation(context, claim, num_ctx), checker.parts(context, claim, num_ctx)
+
+    def save(n: int, job: tuple, result: tuple) -> None:
+        _, i, _, paras = job
+        calc, parts = result
         done[i] = {"calculation": calc.model_dump() if calc else None,
-                   "results": run_checks(calc, paras) if calc else None,
+                   "results": run_checks(calc, paras, exs[i]["statement"]) if calc else None,
                    "parts": [p.model_dump() for p in parts.parts] if parts else None}
         if n % 10 == 0 or n == len(jobs):
             write_json(path, done)
-            LOGGER.info("check %s_%s %d/%d (%.1fs/claim)", split, retrieval, n, len(jobs), (time.time() - start) / n)
+            LOGGER.info("check %s_%s %d/%d (%.1fs/claim%s)", split, retrieval, n, len(jobs),
+                        (time.time() - start) / n, spent())
+
+    try:
+        run_jobs(jobs, work, workers, save)
+    finally:
+        write_json(path, done)
     for i in keep:   # the checks are code: rerun them on the cached calculations, so rule changes need no model
         if i in done and done[i]["calculation"]:
             texts = paragraphs(exs[i]["report"])
-            done[i]["results"] = run_checks(Calculation(**done[i]["calculation"]), {j: texts[j] for j in base[i]["context"]})
+            done[i]["results"] = run_checks(Calculation(**done[i]["calculation"]), {j: texts[j] for j in base[i]["context"]},
+                                            exs[i]["statement"])
     write_json(path, done)
     for name, use in VARIANTS.items():
         out = {}
@@ -262,7 +399,7 @@ def check(cfg: dict, split: str, retrieval: str, sample: int | None, limit: int 
             other = d["calculation"]["other_assertions"] if d["calculation"] else True
             label, by = combine(base[i]["label"], d["results"], other, d["parts"], use)
             out[i] = {"label": label, "decided_by": by, "cot": base[i]["label"]}
-        write_json(CACHE / f"verify_{split}_{retrieval}+{name}.json", out)
+        write_json(run_cache() / f"verify_{split}_{retrieval}+{name}.json", out)
 
 
 def their_verify(split: str) -> dict[str, dict[str, str]]:
@@ -281,7 +418,7 @@ def score(samples: int) -> dict:
         gold = {e["example_id"]: "entailed" if e["entailment_label"] else "refuted" for e in exs}
         subset = {e["example_id"]: e["subset"] for e in exs}
         runs = {f"ours: {p.stem[len('verify_' + split) + 1:]}": {k: v["label"] for k, v in read_json(p).items()}
-                for p in sorted(CACHE.glob(f"verify_{split}_*.json"))}
+                for p in sorted(run_cache().glob(f"verify_{split}_*.json"))}
         if not runs:
             continue
         ids = set.intersection(*(set(v) for v in runs.values()))   # claims every run of ours has done
@@ -311,35 +448,40 @@ def score(samples: int) -> dict:
                   " ".join(f"{k} {v}" for k, v in r.items() if k not in ("accuracy", "ci")))
     out = resolve("results/findver")
     out.mkdir(parents=True, exist_ok=True)
-    write_json(out / "verify.json", results)
+    write_json(out / (f"verify_{backend()}.json" if hosted() else "verify.json"), results)
     return results
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("cmd", choices=["rank", "recall", "verify", "check", "score"])
-    parser.add_argument("--split", choices=(*SPLITS, HOLDOUT), default="testmini")
-    parser.add_argument("--retrieval", choices=["ours", "oracle", *THEIRS], default="ours")
+    parser.add_argument("cmd", choices=["rank", "recall", "judge", "verify", "check", "score"])
+    parser.add_argument("--split", choices=(*SPLITS, HOLDOUT, CONFIRM), default="testmini")
+    parser.add_argument("--retrieval", choices=["ours", "judged", "top10+judged", "oracle", *THEIRS], default="ours")
     parser.add_argument("--think", action="store_true")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--sample", type=int, help="verify a fixed random sample of this many claims")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--samples", type=int, default=5000)
     parser.add_argument("--config", default="conf/docqa.yaml")
+    parser.add_argument("--workers", type=int, default=1, help="claims run at once (for a hosted backend)")
     args = parser.parse_args()
     setup_logging()
     cfg = load_config(args.config)
-    CACHE.mkdir(parents=True, exist_ok=True)
+    run_cache().mkdir(parents=True, exist_ok=True)
     if args.cmd == "rank":
         rank(cfg, args.device)
     elif args.cmd == "recall":
         recall(args.samples)
+    elif args.cmd == "judge":
+        judge(cfg, args.split, args.sample, args.limit, args.workers)
     elif args.cmd == "verify":
-        verify(cfg, args.split, args.retrieval, args.think, args.limit, args.sample)
+        verify(cfg, args.split, args.retrieval, args.think, args.limit, args.sample, args.workers)
     elif args.cmd == "check":
-        check(cfg, args.split, args.retrieval, args.sample, args.limit)
+        check(cfg, args.split, args.retrieval, args.sample, args.limit, args.workers)
     else:
         score(args.samples)
+    if hosted():
+        LOGGER.info("%s usage: %s", backend(), usage_line())
 
 
 if __name__ == "__main__":
