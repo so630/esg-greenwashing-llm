@@ -1,0 +1,5 @@
+opus         n=300 82.0 {'ie': '100/106', 'knowledge': '55/77', 'numeric': '91/117'} {'entailed': '126/164', 'refuted': '120/136'}
+ours+checks  n=300 85.0 {'ie': '93/106', 'knowledge': '65/77', 'numeric': '97/117'} {'entailed': '135/164', 'refuted': '120/136'}
+14B plain    n=300 81.7 {'ie': '96/106', 'knowledge': '62/77', 'numeric': '87/117'} {'entailed': '126/164', 'refuted': '119/136'}
+ours - opus [3.0, -2.3, 8.3]
+ours - 14B plain [3.3, -1.7, 8.3]
