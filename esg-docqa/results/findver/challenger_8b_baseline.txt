@@ -1,0 +1,7 @@
+qwen3:8b: 700 development claims, challenger runs on 97 (56 false, 41 true)
+  plain       79.7  (558)
+  checks      77.0  (539)
+  challenger  78.0  (546)
+  challenger - checks: [1.0, -0.7, 2.9]
+  challenger - plain: [-1.7, -5.1, 1.7]
+  checks - plain: [-2.7, -6.6, 1.0]
