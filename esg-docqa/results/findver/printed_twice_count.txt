@@ -1,0 +1,107 @@
+unused: 61 filings, 1519 sentences with two amounts in millions or billions
+printed twice: 207 comparisons in 32 filings; control 11 in 7
+per filing: median 1 max 16
+  the two versions differ at 2 decimals: 190 (92%), in 32 filings
+  the two versions differ at 1 decimals: 146 (71%), in 31 filings
+  the two versions differ at 0 decimals: 72 (35%), in 25 filings
+  gap in percentage points: median 0.12, 90th percentile 5.63
+  the filing's own percentage in that sentence fits: {'both': 31, 'exact figures only': 21, 'rounded figures only': 1}
+
+- [Total Net Loss from Continuing Operations] (44718.0, 21291.0) | (44700.0, 21300.0) | 110.03 vs 109.86
+  Net Loss Net loss from continuing operations for the year ended December 31, 2023, was $44.7 million, compared to $21.3 million for the year ended December 31, 2022
+
+- [Other long-term assets] (1404.0, 502.0) | (1400.0, 500.0) | 179.68 vs 180.00
+  Additional sources of cash inflows were from changes in our working capital, including a $5.3 million increase in deferred revenues, a $1.4 million increase in other long-term liabilities and a $0.5 million decrease in other long-term assets
+
+- [Cost of product sales] (65105.0, 54874.0) | (65099.99999999999, 54900.0) | 18.64 vs 18.58
+  Cost of Product Sales For the year ended December 31, 2023, cost of product sales was $65.1 million, compared to $54.9 million for the same period in 2022
+
+- [Obligation to return securities borrowed under reverse repur] (10894.0, 6534.0) | (10900.0, 6500.0) | 66.73 vs 67.69
+  Reverse Repurchase Agreements As of December 31, 2023 and 2022, we had $11.6 billion and $6.6 billion, respectively, of reverse repurchase agreements outstanding used primarily to borrow securities to cover short sales of U.S. Treasury securities, for which we
+
+- [Depletion expense] (380553.0, 39623.0) | (380000.0, 40000.0) | 860.43 vs 850.00
+  We recorded depletion expense of $ 0.38 million and $ 0.04 million for the years ended December 31, 2023, and 2022, respectively
+
+- [Revenues] (54865.0, 83916.0) | (54900.0, 83900.0) | -34.62 vs -34.56
+  Revenues Revenues increased by $29.1 million, or approximately 52.9%, from $54.9 million for the year ended December 31, 2022 to $83.9 million for the year ended December 31, 2023
+
+- [General and administrative] (4363.0, 4155.0) | (4400.0, 4200.0) | 5.01 vs 4.76
+  General and Administrative General and administrative (“G&A”) expenses for 2023 and 2022 were $4.4 million and $4.2 million, respectively
+
+- [Amortization of acquired intangible assets] (8493.0, 8894.0) | (8500.0, 8900.0) | -4.51 vs -4.49
+  Amortization expense related to intangible assets was $ 7.8 million, $ 8.5 million and $ 8.9 million for the years ended December 31, 2023, 2022 and 2021.
+
+- [Provision for credit losses (recovery)] (6811.0, 4905.0) | (6800.0, 4900.0) | 38.86 vs 38.78
+  Provision for credit losses for the year 2023 was $6.8 million compared to $4.9 million during the year 2022
+
+- [License fees] (3803.0, 4470.0) | (3800.0, 4500.0) | -14.92 vs -15.56
+  Revenues from license fees were $3.8 million and $4.5 million for the years ended December 31, 2023 and 2022, respectively
+
+- [Operating income] (189040.0, 171895.0) | (189000.0, 171900.0) | 9.97 vs 9.95
+  Three months ended November 30, 2023 compared with three months ended November 30, 2022 Operating income increased 10.0% to $189.0 million for the three months ended November 30, 2023, compared with $171.9 million in the prior period
+
+- [Cost of service and other revenue] (19086.0, 17907.0) | (19100.0, 17900.0) | 6.58 vs 6.70
+  The decrease was primarily due to improvement in inventory management and manufacturing processes as well as lower instrument sales, partially offset by higher costs related to increased consumables sales.Cost of service and other revenue increased $1.2 millio
+
+- [Professional Services] (28751.0, 28280.0) | (28800.0, 28300.0) | 1.67 vs 1.77
+  In the nine months ended January 31, 2024 the Professional Services revenue was $28.8 million compared to $28.3 million in the nine months ended January 31, 2023, an increase of 2%
+
+- [Revenues] (29051.0, 54865.0) | (29100.0, 54900.0) | -47.05 vs -46.99
+  Revenues Revenues increased by $29.1 million, or approximately 52.9%, from $54.9 million for the year ended December 31, 2022 to $83.9 million for the year ended December 31, 2023
+
+- [Gain on sale of assets] (37891.0, 12056.0) | (37900.0, 12100.0) | 214.29 vs 213.22
+  During 2022 and 2023, we sold certain real estate in the United States and Canada and recognized a $37.9 million and $12.1 million pre-tax gain on sale, respectively
+
+- [Net written premiums] (68688.0, 91232.0) | (68700.0, 91200.0) | -24.71 vs -24.67
+  Net written premiums decreased $22.5 million, or 24.7%, to $68.7 million, for the year ended December 31, 2023, compared to $91.2 million for the year ended December 31, 2022.
+
+- [Total revenues] (499160.0, 473634.0) | (499200.0, 473600.0) | 5.39 vs 5.41
+  For the years ended December 31, 2023, 2022 and 2021, our total revenues were $499.2 million, $473.6 million and $390.1 million, respectively
+
+- [Provision for income taxes] (32382.0, 29253.0) | (32400.0, 29300.0) | 10.70 vs 10.58
+  Provision for income taxes was $32.4 million (24.1% of income before income taxes) for 2022 compared to $29.3 million (26.7% of income before income taxes) in 2021.
+
+- [Net sales] (9729219.0, 9643100.0) | (9730000.0, 9640000.0) | 0.89 vs 0.93
+  Net sales increased $86.1 million, or 0.9%, to $9.73 billion in 2023 compared to $9.64 billion in 2022
+
+- [Cost of aerospace products] (5918.0, 7189.0) | (5900.0, 7200.0) | -17.68 vs -18.06
+  Costs of Aerospace Products decreased 18% in the three months ended January 31, 2024 to $5.9 million compared to $7.2 million for the three months ended January 31, 2023
+
+- [General and administrative] (32415.0, 19223.0) | (32400.0, 19200.0) | 68.63 vs 68.75
+  General and Administrative General and administrative expenses decreased by $13.2 million, or approximately 40.7%, from $32.4 million for the year ended December 31, 2022 to $19.2 million for the year ended December 31, 2023
+
+- [Depreciation and amortization] (575551.0, 634837.0) | (575600.0, 634800.0) | -9.34 vs -9.33
+  Depreciation and amortization was $575.6 million in 2023 compared to $634.8 million in 2022, a decrease of $59.2 million
+
+- [Interest income (expense), net] (15839.0, 5131.0) | (15800.0, 5100.0) | 208.69 vs 209.80
+  Costs incurred during the year ended December 31, 2022 include (1) $8.2 million of goodwill impairment charges, (2) $16.3 million of long-lived asset impairment charges associated with the leased facilities that we are not using, (3) $1.1 million of software c
+
+- [Price adjustment recognized against gross accounts receivabl] (26005.0, 24304.0) | (26000.0, 24300.0) | 7.00 vs 7.00
+  Unprocessed Changes recognized against our gross accounts receivable, such as price reductions, at December 31, 2023 and 2022 totaled $ 26.0 million and $ 24.3 million, respectively
+
+- [Noninterest expense] (125390.0, 121071.0) | (125400.0, 121100.0) | 3.57 vs 3.55
+  Noninterest expense for the year 2023 was $125.4 million compared to $121.1 million for the year 2022 with increases of $1.2 million in personnel expense, $0.8 million in occupancy and equipment, $0.8 million in data processing expense, $1.0 million in FDIC in
+
+- [Net cash provided by operating activities] (131154.0, 14530.0) | (131200.0, 14500.0) | 802.64 vs 804.83
+  Net cash provided by operating activities was $131.2 million for 2023, compared to $14.5 million for 2022
+
+- [Provision for income taxes] (38959.0, 32382.0) | (39000.0, 32400.0) | 20.31 vs 20.37
+  Provision for income taxes was $39.0 million (22.2% of income before income taxes) for 2023 compared to $32.4 million (24.1% of income before income taxes) in 2022.
+
+- [Per diem revenues] (1371048.0, 1505388.0) | (1371000.0, 1505400.0) | -8.92 vs -8.93
+  Per diem revenues were $1,371.0 million in 2023 compared to $1,505.4 million in 2022, a decrease of $134.4 million
+
+- [Selling, general and administrative expenses] (1717415.0, 1674317.0) | (1717400.0, 1674300.0) | 2.57 vs 2.57
+  ​ Consolidated selling, general and administrative expenses (“operating expenses”) for fiscal 2023 were $1,717.4 million (25.4% of sales) compared to $1,674.3 million (24.4% of sales) for fiscal 2022
+
+- [Research and development] (3833.0, 3963.0) | (3800.0, 4000.0) | -3.28 vs -5.00
+  Research and Development In fiscal years 2023 and 2022, we incurred $3.8 million and $4.0 million, respectively, on research and development activities
+
+dev_only: 100 filings, 2134 sentences with two amounts in millions or billions
+printed twice: 351 comparisons in 51 filings; control 20 in 13
+per filing: median 1 max 24
+  the two versions differ at 2 decimals: 324 (92%), in 51 filings
+  the two versions differ at 1 decimals: 249 (71%), in 50 filings
+  the two versions differ at 0 decimals: 132 (38%), in 41 filings
+  gap in percentage points: median 0.17, 90th percentile 3.95
+  the filing's own percentage in that sentence fits: {'both': 36, 'exact figures only': 26, 'rounded figures only': 1}
