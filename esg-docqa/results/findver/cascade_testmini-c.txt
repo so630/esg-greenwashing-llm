@@ -1,0 +1,12 @@
+8B plain      79.8  ie 126/150  knowledge 90/110  numeric 103/140  entailed 152/200  refuted 167/200
+8B + checks   75.8  ie 122/150  knowledge 83/110  numeric 98/140  entailed 150/200  refuted 153/200
+14B plain     75.5  ie 127/150  knowledge 79/110  numeric 96/140  entailed 130/200  refuted 172/200
+14B + checks  80.0  ie 128/150  knowledge 88/110  numeric 104/140  entailed 150/200  refuted 170/200
+cascade       82.0  ie 128/150  knowledge 90/110  numeric 110/140  entailed 157/200  refuted 171/200
+agree 292 of 400: right 258 (88.4%)
+disagree 108: plain right 61, checks right 45, 14B + checks right 70
+14B + checks where the 8B agrees: 85.6%
+cascade - 14B + checks: [2.0, -0.5, 4.5]
+cascade - 8B plain: [2.2, -1.8, 6.2]
+14B + checks - 14B plain: [4.5, 0.0, 9.2]
+8B + checks - 8B plain: [-4.0, -9.0, 1.2]

@@ -1,0 +1,7 @@
+You are checking a claim about a company's report. You have some paragraphs of the report, not all of it. An earlier check could not settle the points listed under "Open points".
+
+Decide the next step:
+- "search": the paragraphs you have do not contain what is needed to settle an open point, and another part of the report probably does. Write a query: the words that the missing paragraph or table would itself use (line item names, note titles, year), at most 15 words.
+- "stop": the paragraphs already contain what is needed, or the report is unlikely to say more.
+
+Reply with JSON: {"action": "search", "query": "..."}

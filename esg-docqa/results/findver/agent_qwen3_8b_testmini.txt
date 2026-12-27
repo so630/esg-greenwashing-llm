@@ -1,0 +1,19 @@
+qwen3:8b testmini: 150 claims, 73 true
+plain          80.0   ie 49/58  knowledge 40/47  numeric 31/45  entailed 54/73  refuted 66/77
+fixed          78.0   ie 46/58  knowledge 38/47  numeric 33/45  entailed 57/73  refuted 60/77
+search         78.0   ie 46/58  knowledge 38/47  numeric 33/45  entailed 57/73  refuted 60/77
+search+open    78.0   ie 46/58  knowledge 38/47  numeric 33/45  entailed 57/73  refuted 60/77
+search+blind   78.7   ie 46/58  knowledge 38/47  numeric 34/45  entailed 57/73  refuted 61/77
+(14B fixed)    89.3   ie 51/58  knowledge 43/47  numeric 40/45  entailed 61/73  refuted 73/77
+fixed - plain: [-2.0, -10.7, 7.3]
+search - fixed: [0.0, -2.7, 2.7]
+search+open - search: [0.0, 0.0, 0.0]
+search+blind - search: [0.7, 0.0, 2.0]
+search+blind - search+open: [0.7, 0.0, 2.0]
+search+blind - fixed: [0.7, -2.0, 3.3]
+open: figures that failed in entailed claims 11, now match 0
+open: figures that failed in refuted claims 25, now match 0
+blind: figures that failed in entailed claims 11, now match 0
+blind: figures that failed in refuted claims 25, now match 1
+searched on 27 claims; expert paragraphs missing at first in 72, all found after search in 1
+median seconds: {'seconds_fixed': 24.3, 'seconds_search': 25.5, 'seconds_open': 0.0, 'seconds_blind': 0.0}
