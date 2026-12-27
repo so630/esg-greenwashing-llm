@@ -7,13 +7,15 @@ development claims (`testmini`) and 1,700 test claims in three types: informatio
 
 One open 14B model (Qwen3-14B), with no training, plus code checks and two small agents, reaches **84.9%** on the test set.
 
-| System, 1,700 test claims | Accuracy | ie | numeric | knowledge |
-|---|---|---|---|---|
-| Qwen3-14B, one plain verdict | 79.5 | 87.5 | 71.8 | 79.2 |
-| + checks | 83.3 | 86.7 | 78.2 | 85.4 |
-| + second look | 84.2 | 87.5 | 79.5 | 85.8 |
-| **+ challenger (final system)** | **84.9** | 88.8 | 79.5 | 86.8 |
-| GPT-4o, run by the FinDVer authors on their own evidence | 76.2 | 80.7 | 71.3 | 76.8 |
+| System, 1,700 test claims | Accuracy | Gain of this step | ie | numeric | knowledge |
+|---|---|---|---|---|---|
+| Qwen3-14B, one plain verdict | 79.5 | | 87.5 | 71.8 | 79.2 |
+| + checks | 83.3 | +3.8 [1.5, 6.0] | 86.7 | 78.2 | 85.4 |
+| + second look | 84.2 | +0.9 [0.2, 1.6] | 87.5 | 79.5 | 85.8 |
+| **+ challenger (final system)** | **84.9** | +0.8 [0.1, 1.5]* | 88.8 | 79.5 | 86.8 |
+| GPT-4o, run by the FinDVer authors on their own evidence | 76.2 | | 80.7 | 71.3 | 76.8 |
+
+*Measured when added to the checks alone. The two agents work on different claims, so their gains add up.
 
 - Final system over the plain verdict: **+5.4 points** [3.4, 7.5].
 - Checks over the plain verdict: +3.8 [1.5, 6.0]. Both agents over the checks: +1.6 [0.7, 2.7].
@@ -29,7 +31,7 @@ Brackets are paired 95% intervals. Reproduce the table from saved verdicts with 
 2. **Plain verdict.** The 14B reasons over the evidence and answers.
 3. **Checks** (`docqa/claim_check.py`). The model lists the figures and formula, and Python checks the figures are in the
    filing and does the sum. The claim is also split into parts, each checked against the evidence.
-4. **Second look** (`docqa/claim_repair.py`). A fresh conversation re-examines rejections the system is unsure of. It can
+4. **Second look** (`docqa/second_look.py`). A fresh conversation re-examines rejections the system is unsure of. It can
    search the filing. The model writes the sum, Python decides whether it matches.
 5. **Challenger** (`docqa/claim_challenge.py`). A fresh conversation looks for a contradiction in acceptances the system is
    unsure of. Code checks that its quote is real, and another call rules on it.
@@ -41,7 +43,9 @@ The agents run on 422 of the 1,700 claims (25%). They reuse the same model, so t
 | Challenger | 209 | 26 | 13 | +0.8 [0.1, 1.5] | borderline: exact test p = 0.053 |
 | Second look | 213 | 25 | 10 | +0.9 [0.2, 1.6] | exact test p = 0.017; beats simply accepting undecided claims by 1.5 [0.4, 2.5] |
 
-Rules and pass marks were written down before each test run (`results/findver/*_test_plan.md`).
+Rules and pass marks were written down before each test run (`results/findver/*_test_plan.md`). The second look's plan names
+`docqa/claim_repair.py`, the file it shared with the repair agent at the time. It was split out afterwards, and replaying all
+309 saved audits through both versions gives identical prompts and outcomes.
 
 ## What did not work, or was only a side study
 

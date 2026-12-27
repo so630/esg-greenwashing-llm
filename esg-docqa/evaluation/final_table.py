@@ -9,8 +9,8 @@ from docqa.common import read_json
 from evaluation import findver as F
 from evaluation import findver_challenge as D
 from evaluation.findver_challenge_test import RETRIEVAL, load
-from evaluation.findver_repair import contested
-from evaluation.findver_repair_test import PATH
+from evaluation.findver_second_look import contested
+from evaluation.findver_second_look_test import PATH
 from evaluation.metrics import bootstrap_ci, paired_diff_ci
 
 

@@ -1,12 +1,11 @@
-"""The second audit (docqa/claim_repair.py) on the 96 development rejections where the pipeline's signals do not agree.
+"""The second look (docqa/second_look.py) on the 96 development rejections where the pipeline's signals do not agree.
 
-Rules fixed before the first run (2026-12-26). Main score: "right" accepts, "wrong" and "open" keep the rejection.
-Also shown: "open" accepts, i.e. reject only with proof. The correction step earns its place only if repair beats
-second_look; both must beat accepting the 40 undecided claims, which needs no agent. These claims shaped the design,
-so a gain here is not a result until it holds on test claims.
+Main score: "right" accepts, "wrong" and "open" keep the rejection. It must beat accepting the 40 undecided claims, which
+needs no agent. These claims shaped the design, so the result that counts is the one on the test claims
+(evaluation/findver_second_look_test.py).
 
-python -m evaluation.findver_repair run
-python -m evaluation.findver_repair score
+python -m evaluation.findver_second_look run
+python -m evaluation.findver_second_look score
 """
 from __future__ import annotations
 
@@ -18,15 +17,15 @@ from collections import Counter
 
 import numpy as np
 
-from docqa.claim_repair import Auditor
 from docqa.common import load_config, read_json, setup_logging, write_json
+from docqa.second_look import SecondLook
 from evaluation import findver as F
 from evaluation import findver_challenge as D
 from evaluation.findver import finder
 from evaluation.metrics import paired_diff_ci
 
-LOGGER = logging.getLogger("findver_repair")
-VERSIONS = ("repair", "second_look")
+LOGGER = logging.getLogger("findver_second_look")
+KEY = "second_look"
 PATH = F.CACHE / "challenge" / "repair_v2_qwen3_14b.json"
 
 
@@ -54,19 +53,17 @@ def run() -> None:
     ids = sorted(i for i in base if contested(base[i]))
     random.Random(1).shuffle(ids)
     done = read_json(PATH) if PATH.exists() else {}
-    auditors = {v: Auditor(cfg, v) for v in VERSIONS}
+    auditor = SecondLook(cfg)
     start, ran = time.time(), 0
     for n, i in enumerate(ids, 1):
-        texts = F.paragraphs(exs[i]["report"])
-        for v in VERSIONS:
-            if v in done.get(i, {}):
-                continue
-            t = time.time()
-            out = auditors[v].audit(exs[i]["statement"], {j: texts[j] for j in context[i]}, disputed[i], finder(texts),
-                                    lambda text: F.context_size(len(text) + 3500, 900))
-            done.setdefault(i, {})[v] = {**out, "seconds": round(time.time() - t, 1)}
-            write_json(PATH, done)
-            ran += 1
+        if KEY in done.get(i, {}):
+            continue
+        texts, t = F.paragraphs(exs[i]["report"]), time.time()
+        out = auditor.audit(exs[i]["statement"], {j: texts[j] for j in context[i]}, disputed[i], finder(texts),
+                            lambda text: F.context_size(len(text) + 3500, 900))
+        done.setdefault(i, {})[KEY] = {**out, "seconds": round(time.time() - t, 1)}
+        write_json(PATH, done)
+        ran += 1
         if n % 5 == 0 or n == len(ids):
             LOGGER.info("%d/%d claims (%.1fs/audit)", n, len(ids), (time.time() - start) / max(ran, 1))
 
@@ -77,24 +74,22 @@ def score() -> None:
     done = read_json(PATH)
     ids = sorted(base)
     target = [i for i in ids if contested(base[i])]
-    full = {i: r for i, r in done.items() if len(r) == len(VERSIONS)}
-    print(f"{len(full)} of {len(target)} claims audited by both versions")
-    said = {"pipeline": {}, "accept undecided 40": {i: "entailed" for i in target if base[i]["decided_by"] == "cot"}}
-    for v in VERSIONS:
-        said[v] = {i: "entailed" if r[v]["outcome"] == "right" else "refuted" for i, r in full.items()}
-        said[v + ", open accepts"] = {i: "refuted" if r[v]["outcome"] == "wrong" else "entailed" for i, r in full.items()}
-        for g in ("entailed", "refuted"):
-            print(f"  {v:12s} {'true ' if g == 'entailed' else 'false'}",
-                  dict(Counter(f"{r[v]['outcome']}/{r[v]['why']}" for i, r in full.items() if gold[i] == g)))
+    looked = {i: r[KEY] for i, r in done.items() if KEY in r}
+    print(f"{len(looked)} of {len(target)} claims looked at again")
+    said = {"pipeline": {}, "accept undecided 40": {i: "entailed" for i in target if base[i]["decided_by"] == "cot"},
+            "second look": {i: "entailed" if r["outcome"] == "right" else "refuted" for i, r in looked.items()},
+            "second look, open accepts": {i: "refuted" if r["outcome"] == "wrong" else "entailed" for i, r in looked.items()}}
+    for g in ("entailed", "refuted"):
+        print(f"  {'true ' if g == 'entailed' else 'false'}",
+              dict(Counter(f"{r['outcome']}/{r['why']}" for i, r in looked.items() if gold[i] == g)))
     right = {k: np.array([float(s.get(i, base[i]["label"]) == gold[i]) for i in ids]) for k, s in said.items()}
     b = right["pipeline"]
     for k, v in right.items():
         print(f"{k:28s} {100 * v.mean():.1f}  fixed {int((v > b).sum())} broken {int((v < b).sum())}",
               [round(100 * float(x), 1) for x in paired_diff_ci(b, v, 5000)])
-    for a, c in (("repair", "second_look"), ("repair, open accepts", "second_look, open accepts"),
-                 ("repair", "accept undecided 40"), ("second_look", "accept undecided 40")):
-        print(f"{a} - {c}:", [round(100 * float(x), 1) for x in paired_diff_ci(right[c], right[a], 5000)])
-    print("seconds per claim:", {v: round(float(np.mean([r[v]["seconds"] for r in full.values()])), 1) for v in VERSIONS})
+    print("second look - accept undecided 40:",
+          [round(100 * float(x), 1) for x in paired_diff_ci(right["accept undecided 40"], right["second look"], 5000)])
+    print("seconds per claim:", round(float(np.mean([r["seconds"] for r in looked.values()])), 1))
 
 
 if __name__ == "__main__":

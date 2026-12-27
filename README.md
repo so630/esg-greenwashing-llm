@@ -14,7 +14,10 @@ blocks:
 3. **A retrieval-aware SFT dataset**: 268 ESG-Bench questions paired with
    the evidence the pipeline actually retrieves, for training models to
    answer from that evidence or abstain.
-4. **A Transformer written from scratch** in PyTorch, used to learn the
+4. **Claim verification with small agents**: one untrained 14B model, checks
+   run in code and two agents that re-examine doubtful verdicts. It reaches
+   84.9% on the FinDVer test set.
+5. **A Transformer written from scratch** in PyTorch, used to learn the
    architecture.
 
 ## Repository layout
@@ -26,9 +29,11 @@ claim-detection/            ClimateBERT claim filter (threshold tuning, class-we
 esg-rag/                    RAG pipeline, LLM evaluation harness, SFT scripts
   data/sft/                 The retrieval-aware SFT dataset (see esg-rag/data/README.md)
   results/                  Per-model evaluation results on ESG-Bench
+esg-docqa/                  Evidence retrieval and claim verification
+  docs/findver_report.md    What was built, what worked and what did not
 ```
 
-Each folder has its own README with usage.
+Each folder has its own README or report.
 
 ## Headline results
 
@@ -40,6 +45,19 @@ Each folder has its own README with usage.
 | same, threshold tuned on validation      | 0.797     | 0.701  | 0.746     |
 | class-weighted retrain (pos ×2), t=0.5   | 0.785     | **0.925** | **0.849** |
 | class-weighted retrain, tuned threshold  | 0.792     | 0.910  | 0.847     |
+
+**Claim verification on FinDVer** (1,700 test claims about financial filings)
+
+| System                                   | Accuracy | Gain |
+|------------------------------------------|----------|------|
+| Qwen3-14B, one plain verdict             | 79.5     |      |
+| + calculation and parts checks           | 83.3     | +3.8 |
+| + second look at doubtful rejections     | 84.2     | +0.9 |
+| + challenger for doubtful acceptances    | **84.9** | +0.8 |
+
+Nothing is trained, and the agents reuse the same model. The test set was used
+more than once; see `esg-docqa/docs/findver_report.md` for intervals and limits.
+Studies that did not improve the result are on the `side/*` branches.
 
 **Instruction-only RAG on ESG-Bench** (270 questions; all models run locally through Ollama)
 

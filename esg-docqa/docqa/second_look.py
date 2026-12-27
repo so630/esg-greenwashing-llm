@@ -1,11 +1,8 @@
-"""A second audit of claims the pipeline rejected without its signals agreeing. Same model, fresh conversation.
+"""A second look at claims the pipeline rejected without its signals agreeing. Same model, fresh conversation.
 
-Two versions that see the same evidence, may search equally often and have their sums run by the same code:
-  repair       may call a claim wrong only with a corrected detail. Code checks that the original is in the claim and the
-               quote in the report; a fresh call, seeing only that paragraph, rules whether the two really conflict.
-  second_look  the comparison: simply says right, wrong or evidence missing.
-In both, "right" counts only if every figure that failed the calculation check comes out as claimed when Python runs the
-sum the model wrote. The model is told when a sum cannot be run, never that its result does not match.
+The model says right, wrong or evidence missing, and may search the filing. "right" counts only if every figure that failed
+the calculation check comes out as claimed when Python runs the sum the model wrote. The model is told when a sum cannot be
+run, never that its result does not match.
 Outcome: "right" (confirmed), "wrong" (shown wrong) or "open" (neither).
 """
 from __future__ import annotations
@@ -15,7 +12,6 @@ from typing import Callable, Literal
 
 from pydantic import BaseModel
 
-from docqa.claim_challenge import Ruling, locate, plain_text
 from docqa.claim_check import FIGURE_RE, equal_at_precision, evaluate, in_text, parse_number, render
 from docqa.common import resolve
 from docqa.reader import _json_call
@@ -29,22 +25,11 @@ class Sum(BaseModel):
     arithmetic: str
 
 
-class Fix(BaseModel):
-    original: str
-    replacement: str
-    quote: str
-    paragraph: int | None
-
-
 class Look(BaseModel):
     reasoning: str
     sums: list[Sum]
     outcome: Literal["right", "wrong", "evidence_missing"]
     missing: str
-
-
-class Repair(Look):
-    fix: Fix | None
 
 
 def run_sum(arithmetic: str, paras: dict[int, str]) -> float | None:
@@ -77,28 +62,13 @@ def sums_say(disputed: list[str], sums: list[Sum], paras: dict[int, str]) -> tup
     return "match", rows
 
 
-def fix_problem(fix: Fix | None, claim: str, paras: dict[int, str]) -> str:
-    if fix is None or not plain_text(fix.replacement):
-        return "no corrected detail was given"
-    if not plain_text(fix.original) or plain_text(fix.original) not in plain_text(claim):
-        return "original is not copied exactly from the claim"
-    if plain_text(fix.original) == plain_text(fix.replacement):
-        return "the replacement is the same as the original"
-    if locate(fix.quote, paras, fix.paragraph) is None:
-        return "the quote is not copied exactly from one of the paragraphs"
-    return ""
+class SecondLook:
+    def __init__(self, config: dict):
+        self.model = config["generation"]["model"]
+        self.prompt = resolve("prompts/audit_second_look.txt").read_text(encoding="utf-8").strip()
 
-
-class Auditor:
-    def __init__(self, config: dict, version: Literal["repair", "second_look"]):
-        self.model, self.version = config["generation"]["model"], version
-        self.schema = Repair if version == "repair" else Look
-        self.prompts = {"audit": resolve(f"prompts/audit_{version}.txt").read_text(encoding="utf-8").strip(),
-                        "rule": resolve("prompts/challenge_rule.txt").read_text(encoding="utf-8").strip()}
-
-    def _ask(self, prompt: str, user: str, schema, num_ctx: int):
-        return _json_call(self.model, self.prompts[prompt], user, schema, num_ctx=num_ctx, think=False,
-                          max_tokens=900, retries=1)
+    def _ask(self, user: str, num_ctx: int) -> Look | None:
+        return _json_call(self.model, self.prompt, user, Look, num_ctx=num_ctx, think=False, max_tokens=900, retries=1)
 
     def audit(self, claim: str, paras: dict[int, str], disputed: list[str], find: Callable[[str, set[int]], dict[int, str]],
               size: Callable[[str], int]) -> dict:
@@ -112,7 +82,7 @@ class Auditor:
             user = f"Paragraphs:\n{render(paras)}\n\nClaim: {claim}"
             if notes:
                 user += "\n\nSo far:\n" + "\n".join(f"- {n}" for n in notes)
-            answer = self._ask("audit", user, self.schema, size(user))
+            answer = self._ask(user, size(user))
             if answer is None:
                 steps.append({"outcome": "unreadable"})
                 return end("open", "unreadable")
@@ -136,18 +106,5 @@ class Auditor:
                 notes.append(f"No usable sum was given for {', '.join(missing)}: write it in sums, using only numbers "
                              "exactly as printed in the paragraphs.")
                 continue
-            if self.version == "second_look":
-                return end("wrong", "said")
-            step["problem"] = fix_problem(answer.fix, claim, paras)
-            if step["problem"]:
-                notes.append(f"Your correction could not be used: {step['problem']}. Audit the claim again.")
-                continue
-            where = locate(answer.fix.quote, paras, answer.fix.paragraph)
-            user = (f"Claim: {claim}\n\nDetail in question: {answer.fix.original}\n\nParagraph {where}:\n{paras[where]}\n\n"
-                    f"Passage: {answer.fix.quote}\n\nObjection: it should say: {answer.fix.replacement}")
-            ruling = self._ask("rule", user, Ruling, size(user))
-            step["ruling"] = ruling.model_dump() if ruling else None
-            if ruling and ruling.ruling == "contradicts":
-                return end("wrong", "correction")
-            notes.append(f"The passage does not show that '{answer.fix.original}' is wrong. Audit the claim again.")
+            return end("wrong", "said")
         return end("open", "turns used")

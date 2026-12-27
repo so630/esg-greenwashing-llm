@@ -1,8 +1,8 @@
 """The frozen second look on the 1,700 FinDVer test claims. Plan: results/findver/second_look_test_plan.md.
 `run` never reads a label; `score` refuses to run until every claim is done.
 
-python -m evaluation.findver_repair_test run [--limit N]
-python -m evaluation.findver_repair_test score
+python -m evaluation.findver_second_look_test run [--limit N]
+python -m evaluation.findver_second_look_test score
 """
 import sys
 import time
@@ -11,13 +11,13 @@ from collections import Counter
 import numpy as np
 
 from docqa.claim_challenge import verdict
-from docqa.claim_repair import Auditor
 from docqa.common import load_config, read_json, setup_logging, write_json
+from docqa.second_look import SecondLook
 from evaluation import findver as F
 from evaluation import findver_challenge as D
 from evaluation.findver import finder
 from evaluation.findver_challenge_test import BASE, RETRIEVAL, load
-from evaluation.findver_repair import LOGGER, contested
+from evaluation.findver_second_look import LOGGER, contested
 from evaluation.metrics import paired_diff_ci
 
 PATH = F.CACHE / "challenge" / "second_look_test_qwen3_14b.json"
@@ -33,7 +33,7 @@ def run(limit: int | None) -> None:
     checks = read_json(BASE / f"checks_test_{RETRIEVAL}.json")
     cfg = load_config("conf/docqa.yaml")
     cfg["generation"]["model"] = "qwen3:14b"
-    auditor, jobs = Auditor(cfg, "second_look"), []
+    auditor, jobs = SecondLook(cfg), []
     for ex in F.examples("test"):
         i = ex["example_id"]
         if contested(checked[i]) and i not in done:
